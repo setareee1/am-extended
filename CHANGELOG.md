@@ -7,6 +7,7 @@
 - **Поддержка pure-GLSL плагинов:** в менеджере плагинов можно импортировать и запускать `.amplugin` без JS-скрипта (отображается метка `GLSL`, безопасная перезагрузка эффектов).
 
 ### Исправления
+- **Тайлинг и камера:** убраны полосы из растянутых крайних пикселей в эффектах `Tiles` и `Motion Tile` при сильном сдвиге или отдалении камеры, а также увеличен запас `overdraw`.
 - **Расчёт `overdraw` с камерой:** исправлено обрезание слоёв с `overdraw`-эффектами при сильном сдвиге или отдалении активной камеры.
 - **Логи плагинов:** убраны ложные ошибки отсутствия скрипта при автозапуске плагинов без JS-кода.
 
@@ -17,6 +18,7 @@
 - **Pure-GLSL plugin support:** Plugin Manager now supports `.amplugin` packages without a JS entry point (labeled `GLSL` with safe effect reload).
 
 ### Fixes
+- **Tiling & camera:** eliminated stretched edge-pixel streak artifacts in `Tiles` and `Motion Tile` during strong camera pans/zooms and increased their `overdraw` margin.
 - **Camera-aware `overdraw`:** fixed clipping of `overdraw`-enabled layers during strong camera pans and zooms.
 - **Plugin logs:** eliminated false "script not found" errors when auto-loading plugins without JS code.
 
