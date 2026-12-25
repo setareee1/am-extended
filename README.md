@@ -1,91 +1,57 @@
 # AM Extended
 
-**AM Extended** — модульная система JS-плагинов (на базе Rhino) и встроенный импортер проектов по ссылке (в стиле `AM-HUB-Project-Package`) для модифицированного клиента Alight Motion (`com.alightcreative.motion`, `minSdk 24`, `targetSdk 34`).
+**AM Extended** — это пользовательский мод **Alight Motion** для Android с расширенными возможностями для монтажа, удобным импортом проектов и шрифтов, а также поддержкой кастомных плагинов.
 
-## Структура репозитория
-
-```text
-.
-├── plugin_engine/               # Исходный код движка плагинов и импортера (Java 8 -> DEX/Smali)
-│   ├── src/com/am/plugins/
-│   │   ├── PluginBridge.java    # Публичный фасад: init(), openManager(), openProjectImporter()
-│   │   ├── PluginManagerActivity.java
-│   │   ├── PluginStorage.java   # Импорт .amplugin / .zip / .js, SharedPreferences
-│   │   ├── JsEngine.java        # Rhino JS runtime (ES6, optimizationLevel = -1)
-│   │   ├── AMApi.java           # Глобальный объект AM.*
-│   │   ├── UiOverlayManager.java# Плавающие кнопки и акцент поверх активной Activity
-│   │   └── AmHubImporter.java   # Диалог и загрузчик проектов по ссылкам (topBar)
-│   └── build.sh                 # Сборка Java -> classes.dex -> decompiled/smali_classes10/
-├── patches/                     # Только изменённые файлы из decompiled/ (манифест, layout, smali)
-├── release.sh                   # Локальная сборка APK + git tag + GitHub Release
-└── .github/workflows/release.yml# CI: сборка plugin_engine.dex по тегу v*
-```
-
-> Тяжёлые и сторонние файлы (`decompiled/`, `jadx_src/`, `build_out/`, `*.apk`, `*.keystore`, `*.jar`) исключены из Git через `.gitignore`. Зависимость `rhino-runtime-1.7.14.jar` автоматически скачивается скриптом `plugin_engine/build.sh`.
+> **Статус:** Alpha (активная разработка). Возможны мелкие недочёты — обо всех багах и идеях можно писать в **Issues**.
 
 ---
 
-## Формат пакетов `.amplugin`
+## Основные возможности
 
-`.amplugin` — стандартный ZIP-архив со следующей структурой (поддерживаются также `.zip` и одиночные `.js` как fallback):
-
-```text
-my_plugin.amplugin (ZIP)
-├── manifest.json
-└── main.js
-```
-
-Пример `manifest.json`:
-```json
-{
-  "id": "com.am.plugins.test_demo",
-  "name": "Test Demo Plugin",
-  "version": "1.0.0",
-  "main": "main.js",
-  "description": "Описание плагина"
-}
-```
+* **Система плагинов (`.amplugin`)** — поддержка пользовательских JS-плагинов, которые можно устанавливать прямо внутри приложения без переустановки APK.
+* **Импорт проектов по ссылке** — встроенный загрузчик проектов по ссылкам `alight.link` и длинным ссылкам прямо из верхнего меню.
+* **Массовый импорт шрифтов** — отдельная кнопка в боковой панели меню шрифтов для загрузки сразу множества `.ttf`/`.otf`, `.zip`-архивов или целых папок.
+* **Кастомный цвет фона проекта** — выбор любого цвета фона (через кнопку `+`) как при создании проекта, так и в настройках уже открытого проекта.
+* **Расширенные эффекты и улучшенные превью** — оптимизированные эффекты и переключатель отключения анимированных превью в браузере эффектов для плавной прокрутки на любых устройствах.
+* **Нативный интерфейс** — все новые функции аккуратно встроены в привычный дизайн Alight Motion.
 
 ---
 
-## JavaScript API (`AM.*`)
+## Установка
 
-Каждый включённый плагин запускается в изолированном scope Rhino (ES6) с глобальным объектом `AM` (и алиасом `console.log`):
-
-| Метод | Описание |
-| --- | --- |
-| `AM.log(msg)` | Запись в logcat (`AMPlugins`) и встроенный просмотрщик логов в менеджере |
-| `AM.ui.toast(text)` | Показ `Toast` на главном потоке |
-| `AM.ui.alert(title, msg)` | Диалог `AlertDialog` поверх текущей `Activity` |
-| `AM.ui.choose(title, items, fn)` | Диалог выбора пункта из списка (`fn(index, label)`) |
-| `AM.ui.setAccentColor(hex)` | Изменение акцентного цвета (статус-бар, навигация, разделитель тулбара, плавающие кнопки) |
-| `AM.ui.addFloatingButton(label, fn)` | Добавляет полупрозрачную плавающую кнопку поверх интерфейса; возвращает handle `{ id, setColor(hex), setLabel(txt), remove() }` |
-| `AM.project.list()` | Возвращает массив имён XML-проектов в `files/projects/` (от новых к старым) |
-| `AM.project.listInfo()` | Возвращает массив `{ name, title, lastModified, size, hasBackup }` |
-| `AM.project.read(name)` | Читает XML-содержимое проекта (с `.xml` или без) |
-| `AM.project.write(name, xml)` | Атомарно сохраняет XML в `files/projects/` и сбрасывает `cache/pcache.json` |
-| `AM.project.backup(name)` | Сохраняет резервную копию `<name>.xml.bak` |
-| `AM.project.restoreBackup(name)` | Восстанавливает проект из `<name>.xml.bak` |
-| `AM.project.refresh()` | Сбрасывает `cache/pcache.json` и обновляет список проектов на главном экране |
+1. Перейдите в раздел **[Releases](https://github.com/setareee1/am-extended/releases)**.
+2. Скачайте последний APK-файл (например, `AM-Extended-v0.1.1.apk`).
+3. Разрешите установку из неизвестных источников и установите приложение.
 
 ---
 
-## Сборка и релизы
+## Документация для создателей плагинов
 
-### 1. Сборка движка плагинов (`plugin_engine/build.sh`)
-- Полная сборка в `decompiled/smali_classes10/` (требует `decompiled/` и `apktool.jar`):
-  ```bash
-  ./plugin_engine/build.sh
-  ```
-- Только `.dex` без `decompiled/` (используется в GitHub Actions):
-  ```bash
-  ./plugin_engine/build.sh --dex-only
-  ```
+Если вы хотите создавать собственные плагины `.amplugin`, загляните в папку [`plugin_skill/`](plugin_skill/) — там собраны описание API, правила и примеры.
 
-### 2. Выпуск новой версии (`release.sh`)
-```bash
-./release.sh v0.2.0 "Добавлен импорт проектов AM-HUB и формат .amplugin"
-```
-Скрипт синхронизирует `patches/`, пересобирает `plugin_engine/`, `test_demo.amplugin` и подписанный APK (`build_out/am_plugins_signed.apk`), делает коммит, ставит тег, пушит в `origin` и публикует релиз на GitHub с прикреплённым APK через `gh release`.
+---
 
-При пуше любого тега `v*` GitHub Actions (`.github/workflows/release.yml`) дополнительно собирает `plugin_engine.dex` и `test_demo.amplugin` и прикрепляет их к релизу.
+# English
+
+**AM Extended** is a custom Android mod of **Alight Motion** focused on workflow improvements, easier project and font importing, and extensible plugin support.
+
+> **Status:** Alpha (under active development). Bugs and feature requests are welcome in **Issues**.
+
+## Key Features
+
+* **Plugin System (`.amplugin`)** — install and manage custom JS plugins directly inside the app without rebuilding the APK.
+* **Link Project Importer** — built-in downloader for `alight.link` and full project links accessible right from the top bar.
+* **Batch Font Importer** — a dedicated button in the font menu side panel to import multiple `.ttf`/`.otf` files, `.zip` archives, or folders in one go.
+* **Custom Project Background Color** — pick any background color (via the `+` button) both when creating a project and inside existing project settings.
+* **Enhanced Effects & Smooth Browsing** — improved effects and a native toggle to disable animated effect previews in the effect browser for smoother scrolling.
+* **Native Look & Feel** — all additions are integrated seamlessly into Alight Motion's UI.
+
+## Installation
+
+1. Open the **[Releases](https://github.com/setareee1/am-extended/releases)** page.
+2. Download the latest APK (e.g., `AM-Extended-v0.1.1.apk`).
+3. Enable installation from unknown sources and install the app.
+
+## Plugin Development
+
+If you want to build your own `.amplugin` packages, check out the [`plugin_skill/`](plugin_skill/) directory for API docs, guidelines, and templates.
