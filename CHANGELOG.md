@@ -48,6 +48,10 @@
   - `Frame Thickness X/Y/Z` и скругления переведены на линейный `percent` (`0.0..1.0`) без мёртвой зоны.
 - **3D Fracture AM**: расширены границы рендера (`overdraw="true"`, `max-overdraw="1.0"`), чтобы осколки не обрезались по рамке слоя.
 - **Сборка ресурсов**: исправлена опечатка `android:layout_constraint` → `app:layout_constraint` у `@id/appLogo` в `activity_home_screen.xml` для чистой сборки через `aapt2`.
+- **Сброс вращения `X / Y / Z`**: исправлен пункт «Сбросить вращение» в `Move & Transform → Rotation` — теперь он сбрасывает именно активную ось (`Z` — нативный `transform.rotation`, `X` / `Y` — `rotX` / `rotY` в `transform3d_am`) через `copyWithValueForTime(..., 0f)` с поддержкой кейфреймов и мгновенным обновлением сцены, карточек и `rotatePad`; «Сбросить преобразование» также обнуляет `rotX` / `rotY`.
+- **Встроенный апдейтер**: исправлена ошибка `FileProvider.getUriForFile` на R8-сборке AM (добавлен fallback на `hQt` и поиск метода по сигнатуре), добавлена проверка `canRequestPackageInstalls()` с переходом в системные настройки и вывод текста ошибки в диалоге.
+- **Единый светлый стиль диалогов мода**: все кастомные диалоги, попапы и контекстные меню («ИИ-удаление фона», апдейтер, инструменты, удаление SVG, выбор цвета, меню качества предпросмотра и др.) приведены к единому светлому стилю окна «Массовый импорт шрифтов» (`#F5F5F8`, карточки `#FFFFFF` с обводкой `#E4E6EC`, текст `#191C25` / `#767A88`, акцент `#29E59C`); тёмные элементы самого редактора не затронуты.
+- **Версия в манифесте**: возвращено родное `versionName: 5.0.270.1002578` от Alight Motion (при сохранении `versionCode: 1000000000` для установки поверх без потери данных); версия `0.1.4` используется только для самого мода AM Extended.
 
 ---
 
@@ -97,3 +101,7 @@
   - converted `Frame Thickness X/Y/Z` and rounding to linear `percent` (`0.0..1.0`) with zero dead-zone.
 - **3D Fracture AM**: expanded overdraw bounds (`overdraw="true"`, `max-overdraw="1.0"`) so shards are not clipped at layer edges.
 - **Resource build**: fixed `android:layout_constraint` → `app:layout_constraint` typo on `@id/appLogo` in `activity_home_screen.xml` for clean `aapt2` builds.
+- **Reset Rotation for `X / Y / Z`**: fixed the "Reset Rotation" overflow action in `Move & Transform → Rotation` — it now resets the active axis (`Z` via native `transform.rotation`, `X` / `Y` via `rotX` / `rotY` in `transform3d_am`) using `copyWithValueForTime(..., 0f)` with full keyframe support and immediate scene, card, and `rotatePad` updates; "Reset Transform" now also clears `rotX` / `rotY`.
+- **In-app updater**: fixed `FileProvider.getUriForFile` failure under R8 obfuscation (added fallback to `hQt` and signature-based lookup), added `canRequestPackageInstalls()` permission check with a prompt to open system settings, and exposed actual error details in the fallback dialog.
+- **Unified light dialog theme**: aligned all custom mod dialogs, popups, and context menus (AI Background Remover, updater, tools, SVG delete confirmation, color picker, preview quality menu, etc.) to match the clean light style of Bulk Font Import (`#F5F5F8` card, `#FFFFFF` inner cards with `#E4E6EC` stroke, `#191C25` / `#767A88` text, `#29E59C` accent); dark editor panels remain untouched.
+- **Manifest versioning**: restored stock Alight Motion `versionName: 5.0.270.1002578` (keeping `versionCode: 1000000000` for seamless in-place updates without data loss); `0.1.4` now applies solely to AM Extended itself.
