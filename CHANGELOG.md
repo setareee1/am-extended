@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.1.4.1
+
+### Новое
+- **Motion Blur (оптический поток)** в разделе **Инструменты → МЕДИА**: аппаратное размытие в движении для видео с настройками `Shutter Angle` (`0°–360°`), `Samples` (`4 / 8 / 12 / 16`), качества Flow (`1/8 | 1/4 | 1/2`), выходного разрешения (`Как в исходнике / 1080p / 720p`) и защиты склеек (`Scene Cut`). Готовый файл сохраняется в `Movies/AM Extended/` с сохранением аудиодорожки.
+
+### Исправления
+- **Боковое меню:** исправлено наложение текстов в нижней части левой выдвижной панели.
+- **Оформление:** диалоги нового инструмента выполнены в едином светлом стиле мода.
+
+---
+
+### What's New
+- **Motion Blur (Optical Flow)** in **Tools → Media**: hardware-accelerated video motion blur with `Shutter Angle` (`0°–360°`), `Samples` (`4 / 8 / 12 / 16`), Flow quality (`1/8 | 1/4 | 1/2`), output resolution (`Source / 1080p / 720p`), and `Scene Cut` protection. Saves to `Movies/AM Extended/` while keeping the audio track.
+
+### Fixes
+- **Side drawer:** fixed overlapping text at the bottom of the left navigation drawer.
+- **UI consistency:** dialogs for the new tool follow the mod's unified light style.
+
 ## v0.1.4
 
 ### Новое
