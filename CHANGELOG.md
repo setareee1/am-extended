@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.1.4.3
+
+### Новое
+- **Внешние GLSL-эффекты в `.amplugin`:** плагины теперь могут содержать собственные `.xml`-эффекты (`effects/` или список `"effects"` в `manifest.json`) с превью из `file://`, автоматической регистрацией при запуске и выгрузкой при отключении или удалении.
+- **Поддержка pure-GLSL плагинов:** в менеджере плагинов можно импортировать и запускать `.amplugin` без JS-скрипта (отображается метка `GLSL`, безопасная перезагрузка эффектов).
+
+### Исправления
+- **Расчёт `overdraw` с камерой:** исправлено обрезание слоёв с `overdraw`-эффектами при сильном сдвиге или отдалении активной камеры.
+- **Логи плагинов:** убраны ложные ошибки отсутствия скрипта при автозапуске плагинов без JS-кода.
+
+---
+
+### What's New
+- **External GLSL effects in `.amplugin`:** plugins can now bundle custom `.xml` effects (`effects/` or `"effects"` in `manifest.json`) with `file://` thumbnails, automatic registration on startup, and clean unloading on disable or delete.
+- **Pure-GLSL plugin support:** Plugin Manager now supports `.amplugin` packages without a JS entry point (labeled `GLSL` with safe effect reload).
+
+### Fixes
+- **Camera-aware `overdraw`:** fixed clipping of `overdraw`-enabled layers during strong camera pans and zooms.
+- **Plugin logs:** eliminated false "script not found" errors when auto-loading plugins without JS code.
+
 ## v0.1.4.2
 
 ### Исправления
