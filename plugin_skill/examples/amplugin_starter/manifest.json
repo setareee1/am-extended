@@ -1,0 +1,7 @@
+{
+  "id": "com.amextended.plugins.starter_preset",
+  "name": "Starter Preset Injector",
+  "version": "1.0.0",
+  "main": "main.js",
+  "description": "Adds a floating button to pick a project, create a backup, and inject a Levels AE preset safely."
+}

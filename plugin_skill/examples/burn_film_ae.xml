@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+  Example 2: Procedural Effect with Seamless fbmSmooth (Burn Film AE)
+  Demonstrates:
+  - Seamless cell-free trigonometric fbmSmooth() + trigGrain() (no floor/fract seams)
+  - Constant-bound loop (i < 6) with dynamic break for GLSL ES 1.00 compatibility
+  - <spinner type="percent">, <slider type="integer">, <color>, <selector>
+  - Aspect-corrected layer coordinates (acLayerNorm, acLayerSize) and acTime flicker
+-->
+<effect
+    id="com.amextended.effects.burn_film_ae"
+    name="Burn Film AE"
+    desc="35mm film melt and optical burn transition with seamless trigonometric fBM hole, incandescent core/mid flash, charred emulsion, film grain and flicker."
+    category="color"
+    tags="color,film,burn,lightleak,transition,retro,fire,ae,raster"
+    thumb="thumb/burn_film_ae.webp"
+    experimental="false">
+
+    <params>
+        <texture id="inputImg" srcType="content" />
+        <spinner id="progress" default="0.35" min="0.0" max="1.0" step="0.005" label="Burn Progress" type="percent" />
+        <selector id="burnStyle" style="dropdown" default="0" label="Burn Style">
+            <choice label="Radial Center" value="0" />
+            <choice label="Edge Burn" value="1" />
+            <choice label="Vertical Sweep" value="2" />
+            <choice label="Random Blobs" value="3" />
+        </selector>
+        <slider id="noiseScale" default="6.0" min="1.0" max="20.0" step="0.5" label="Noise Scale" />
+        <slider id="complexity" default="4" min="1" max="6" step="1" type="integer" label="Complexity" />
+        <color id="coreColor" default="#FFFFFCE0" label="Core Color" alpha="false" />
+        <color id="midColor" default="#FFFF6A00" label="Mid Color" alpha="false" />
+        <color id="edgeColor" default="#FF7A0D00" label="Edge Color" alpha="false" />
+        <slider id="filmGrain" default="0.30" min="0.0" max="1.0" step="0.01" label="Film Grain" type="percent" />
+        <slider id="flicker" default="0.25" min="0.0" max="1.0" step="0.01" label="Flicker" type="percent" />
+        <slider id="seed" default="1.0" min="0.0" max="1000.0" step="1.0" label="Seed" />
+    </params>
+
+    <shader type="fragment" precision="high"><![CDATA[
+        float fbmSmooth(vec2 p, float octaves, float seedVal) {
+            float val = 0.0;
+            float norm = 0.0;
+            float amp = 0.5;
+            float freq = 1.0;
+            vec2 shift = vec2(seedVal * 0.13, seedVal * 0.27);
+            mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+
+            for (int i = 0; i < 6; i++) {
+                if (float(i) >= octaves) break;
+                vec2 q = p * freq + shift;
+                float n = sin(q.x + cos(q.y * 1.17 + 0.5 * seedVal)) *
+                          cos(q.y + sin(q.x * 1.13 - 0.3 * seedVal));
+                n += 0.5 * sin((q.x * 1.7 - q.y * 1.3) + cos(q.y * 1.9 + q.x * 0.7));
+                n = n * 0.3333 + 0.5;
+                val += amp * n;
+                norm += amp;
+                p = rot * p;
+                freq *= 2.03;
+                amp *= 0.5;
+                shift += vec2(1.7, 9.2);
+            }
+            return clamp(val / max(norm, 0.001), 0.0, 1.0);
+        }
+
+        float trigGrain(vec2 px, float t, float seedVal) {
+            float g1 = sin(px.x * 0.87 + px.y * 1.31 + t * 23.0 + seedVal * 0.7);
+            float g2 = cos(px.x * 1.43 - px.y * 0.97 - t * 31.0 + seedVal * 1.1);
+            return g1 * g2;
+        }
+
+        void main() {
+            vec2 screenUv = acScreenNorm.st;
+            if (progress <= 0.0001) {
+                gl_FragColor = texture2DCv(inputImg.texture, screenUv);
+                return;
+            }
+
+            vec4 base = texture2DCv(inputImg.texture, screenUv);
+            float a = base.a;
+            if (a <= 1e-5) {
+                gl_FragColor = vec4(0.0);
+                return;
+            }
+
+            vec2 uv = acLayerNorm.st;
+            vec2 res = max(acScreenSize, vec2(1.0));
+            float aspect = (acLayerSize.y > 0.001) ? (acLayerSize.x / acLayerSize.y) : (res.x / res.y);
+            vec2 p = (uv - vec2(0.5)) * vec2(aspect, 1.0);
+
+            float oct = clamp(float(complexity), 1.0, 6.0);
+            float fbm = fbmSmooth(p * max(1.0, noiseScale), oct, seed);
+
+            // Base burn mask per Burn Style [0..1]
+            float baseShape = 0.0;
+            if (burnStyle == 0) {
+                // Radial Center
+                baseShape = clamp(length(p) * 1.15, 0.0, 1.0);
+            } else if (burnStyle == 1) {
+                // Edge Burn (burns inward from borders)
+                vec2 edgeD = abs(uv - vec2(0.5)) * 2.0;
+                baseShape = 1.0 - clamp(max(edgeD.x, edgeD.y), 0.0, 1.0);
+            } else if (burnStyle == 2) {
+                // Vertical Sweep
+                baseShape = uv.y;
+            } else {
+                // Random Blobs
+                baseShape = fbmSmooth(p * max(1.0, noiseScale * 0.45), 2.0, seed + 7.5);
+            }
+
+            float burnField = mix(baseShape, fbm, (burnStyle == 3) ? 0.55 : 0.45);
+            float thr = progress * 1.42 - 0.16;
+            float d = burnField - thr;
+
+            vec3 rgb = base.rgb / a;
+
+            // Smooth organic projector flicker (no hash/floor/fract)
+            float flkWave = sin(acTime * 37.0 + seed * 0.5) * 0.6 + sin(acTime * 71.0 + seed * 1.3) * 0.4;
+            float flk = 1.0 + flkWave * 0.18 * flicker;
+
+            // Zone 1: Burned-through melt hole + white-yellow optical core flash
+            if (d < 0.0) {
+                float flashEnv = smoothstep(-0.18, 0.0, d);
+                float holeAlpha = smoothstep(-0.24, -0.02, d) * a;
+                if (progress >= 0.999) {
+                    holeAlpha = 0.0;
+                }
+                vec3 flashCol = mix(midColor.rgb, coreColor.rgb, smoothstep(-0.14, -0.01, d)) * (1.25 * flk);
+                float gNoise = trigGrain(screenUv * res, acTime, seed) * 0.10 * filmGrain;
+                flashCol = clamp(flashCol + vec3(gNoise), vec3(0.0), vec3(1.0));
+                float outA = clamp(holeAlpha * (0.25 + 0.75 * flashEnv), 0.0, 1.0);
+                gl_FragColor = vec4(flashCol * outA, outA);
+                return;
+            }
+
+            // Zone 3: Deep dark-red charred emulsion transition
+            float charBand = (1.0 - smoothstep(0.06, 0.30, d)) * smoothstep(0.0, 0.05, d);
+            rgb = mix(rgb, rgb * edgeColor.rgb * 1.35 + edgeColor.rgb * 0.25, charBand * 0.85);
+
+            // Zone 2: Incandescent Mid -> Core orange-yellow glowing edge
+            if (d < 0.18) {
+                float rimT = clamp(d / 0.18, 0.0, 1.0);
+                vec3 glowCol = mix(coreColor.rgb, midColor.rgb, smoothstep(0.05, 0.75, rimT));
+                float rimEnv = (1.0 - smoothstep(0.0, 1.0, rimT)) * (0.85 + 0.35 * fbm) * flk;
+                vec3 screened = vec3(1.0) - (vec3(1.0) - rgb) * (vec3(1.0) - clamp(glowCol * rimEnv, vec3(0.0), vec3(1.0)));
+                rgb = mix(rgb, screened, clamp(rimEnv * 1.1, 0.0, 1.0)) + glowCol * (rimEnv * 0.45);
+            }
+
+            // Smooth trigonometric film grain & flicker
+            if (filmGrain > 0.001) {
+                float grain = trigGrain(screenUv * res, acTime, seed) * 0.12 * filmGrain;
+                rgb += vec3(grain);
+            }
+            rgb *= mix(1.0, flk, clamp(progress * 2.0, 0.0, 1.0));
+
+            rgb = clamp(rgb, vec3(0.0), vec3(1.0));
+            gl_FragColor = vec4(rgb * a, a);
+        }
+    ]]></shader>
+</effect>

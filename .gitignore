@@ -1,0 +1,33 @@
+# Private mod sources, patches, and internal tooling (never commit)
+plugin_engine/
+patches/
+tools/
+release.sh
+.github/
+
+# Decompiled / reverse-engineered artifacts (never commit)
+decompiled/
+jadx_src/
+build_out/
+unused_libs/
+other mod/
+
+# Compiled binaries, APKs, DEX, and signing keys
+*.apk
+*.aab
+*.dex
+*.keystore
+*.jks
+*.idsig
+
+# IDE & OS temporary files
+.idea/
+.vscode/
+*.iml
+.gradle/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log

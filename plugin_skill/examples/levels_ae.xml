@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+  Example 1: Simple Color Filter (Levels AE)
+  Demonstrates:
+  - Standard com.amextended.effects.* naming and plain English labels
+  - <selector>, <slider>, <switch> parameter types
+  - Safe premultiplied alpha unpremultiply/re-premultiply pattern
+  - Guarded pow() and division to avoid NaN on mobile GLSL ES drivers
+  - No duplicate "precision highp float;" inside CDATA (handled by precision="high")
+-->
+<effect
+    id="com.amextended.effects.levels_ae"
+    name="Levels AE"
+    desc="After Effects style Levels with per-channel Input/Output Black &amp; White, Gamma curve and Clip to Output."
+    category="color"
+    tags="color,levels,gamma,contrast,exposure,ae,raster"
+    thumb="thumb/levels_ae.webp"
+    experimental="false">
+
+    <params>
+        <texture id="inputImg" srcType="content" />
+        <selector id="channel" style="dropdown" default="0" label="Channel">
+            <choice label="RGB" value="0" />
+            <choice label="Red" value="1" />
+            <choice label="Green" value="2" />
+            <choice label="Blue" value="3" />
+            <choice label="Alpha" value="4" />
+        </selector>
+        <slider id="inBlack" default="0.0" min="0.0" max="1.0" step="0.005" label="Input Black" />
+        <slider id="inWhite" default="1.0" min="0.0" max="1.0" step="0.005" label="Input White" />
+        <slider id="gamma" default="1.0" min="0.1" max="5.0" step="0.01" label="Gamma" />
+        <slider id="outBlack" default="0.0" min="0.0" max="1.0" step="0.005" label="Output Black" />
+        <slider id="outWhite" default="1.0" min="0.0" max="1.0" step="0.005" label="Output White" />
+        <switch id="clipToOutput" default="true" label="Clip to Output" />
+    </params>
+
+    <shader type="fragment" precision="high"><![CDATA[
+        float applyLevel(float c) {
+            float denom = max(inWhite - inBlack, 1e-5);
+            float norm = (c - inBlack) / denom;
+            if (clipToOutput) {
+                norm = clamp(norm, 0.0, 1.0);
+            } else {
+                norm = max(norm, 0.0);
+            }
+            float outVal = pow(norm, 1.0 / max(gamma, 0.001));
+            float res = mix(outBlack, outWhite, outVal);
+            if (clipToOutput) {
+                res = clamp(res, 0.0, 1.0);
+            }
+            return res;
+        }
+
+        void main() {
+            vec4 col = texture2DCv(inputImg.texture, acScreenNorm.st);
+            float a = col.a;
+            vec3 rgb = (a > 1e-5) ? (col.rgb / a) : vec3(0.0);
+
+            if (channel == 0) {
+                rgb = vec3(applyLevel(rgb.r), applyLevel(rgb.g), applyLevel(rgb.b));
+            } else if (channel == 1) {
+                rgb.r = applyLevel(rgb.r);
+            } else if (channel == 2) {
+                rgb.g = applyLevel(rgb.g);
+            } else if (channel == 3) {
+                rgb.b = applyLevel(rgb.b);
+            } else {
+                a = clamp(applyLevel(a), 0.0, 1.0);
+            }
+
+            gl_FragColor = vec4(rgb * a, a);
+        }
+    ]]></shader>
+</effect>
