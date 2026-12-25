@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.1.4.2
+
+### Исправления
+- **3D-вращение (`Move & Transform → Rotation`):** исправлено обрезание углов и вертикальный срез слоя при комбинированных поворотах по `X / Y / Z` (корректная работа с расширенным буфером `overdraw`, скорректированная перспектива и плавный запас по краям).
+- **Устойчивость рендера на острых углах:** усилена защита от артефактов при приближении угла поворота к `90°`.
+
+---
+
+### Fixes
+- **3D Rotation (`Move & Transform → Rotation`):** fixed clipped corners and vertical slicing during combined `X / Y / Z` rotations by properly sampling the expanded overdraw buffer, pulling back the perspective camera, and adding smooth edge padding.
+- **Grazing-angle stability:** improved protection against projection artifacts when tilting layers close to `90°`.
+
 ## v0.1.4.1
 
 ### Новое
