@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2
+
+### Новое
+- **Отдельный пакет (`com.amextended.motion`):** теперь AM Extended устанавливается и развивается как самостоятельное приложение рядом с оригинальным Alight Motion и другими модами без конфликтов провайдеров и разрешений.
+- **Массовый экспорт проектов (ZIP / XML) и шрифтов (ZIP):** в разделе **Инструменты → ЭКСПОРТ / БЭКАП** появились кнопки экспорта всех пользовательских проектов и импортированных шрифтов в единый `.zip`-архив через системный выбор места сохранения (с прогрессом, отменой и защитой от дубликатов имён).
+- **Обновление `Dual Cube 3D`:** добавлены дополнительные независимые стеки `Position 2 / Rotation 2` и `Position 3 / Rotation 3` (`Null Controls`) для удобной иерархии трансформаций прямо внутри эффекта.
+
+### Исправления
+- **Motion Blur (оптический поток):** исправлен поворот и переворот выходного видео (`90° / 180° / 270°`) — ориентация корректно считывается из метаданных и запекается в правильные размеры кадра без двойного поворота.
+- **Интеграция обновлений и расшаривания:** авторитеты `FileProvider` обновлены под отдельный пакет `com.amextended.motion`.
+
+> **Важно при переходе со старого пакета `com.alightcreative.motion`:** новый пакет устанавливается отдельно с чистыми данными. Заранее перенесите проекты и шрифты через ZIP-экспорт. Авторизация Google на отдельном пакете может быть недоступна.
+
+---
+
+### What's New
+- **Standalone package (`com.amextended.motion`):** AM Extended now installs and evolves as a separate app side-by-side with the original Alight Motion and other mods without provider or permission conflicts.
+- **Bulk ZIP export for projects (XML) and fonts:** **Tools → EXPORT / BACKUP** now includes buttons to archive all user projects and imported fonts into a single `.zip` using the system save picker (with progress, cancel, and duplicate filename protection).
+- **Updated `Dual Cube 3D`:** added extra independent `Position 2 / Rotation 2` and `Position 3 / Rotation 3` stacks (`Null Controls`) for convenient transform hierarchies inside the effect.
+
+### Fixes
+- **Motion Blur (Optical Flow):** fixed output video rotation/flip (`90° / 180° / 270°`) by reading metadata orientation reliably and baking upright frames into display dimensions without double rotation.
+- **Updater & sharing:** updated `FileProvider` authorities for the standalone `com.amextended.motion` package.
+
+> **Note when migrating from `com.alightcreative.motion`:** the new package installs separately with clean data. Export your projects and fonts to ZIP before switching. Google sign-in may be unavailable on the standalone package.
+
 ## v0.1.4.3
 
 ### Новое
