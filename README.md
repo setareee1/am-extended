@@ -20,7 +20,7 @@
 ## Установка
 
 1. Перейдите в раздел **[Releases](https://github.com/setareee1/am-extended/releases)**.
-2. Скачайте последний APK-файл (например, `AM_Extended_v0.2.apk`).
+2. Скачайте последний APK-файл (например, `AM_Extended_v0.2.1.apk`).
 3. Разрешите установку из неизвестных источников и установите приложение.
 
 ---
@@ -49,7 +49,7 @@
 ## Installation
 
 1. Open the **[Releases](https://github.com/setareee1/am-extended/releases)** page.
-2. Download the latest APK (e.g., `AM_Extended_v0.2.apk`).
+2. Download the latest APK (e.g., `AM_Extended_v0.2.1.apk`).
 3. Enable installation from unknown sources and install the app.
 
 ## Plugin Development

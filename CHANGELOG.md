@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.2.1
+
+### Новое
+- **Дельта-обновления (`AMDIFF01`):** клиент обновлений теперь поддерживает скачивание компактного бинарного патча вместо полного APK (с проверкой `SHA-256` и автоматическим откатом на полный APK, если патч недоступен или не сошёлся).
+- **Постоянный поиск на вкладке Projects:** поле поиска перенесено из верхней иконки (лупы) прямо над вкладками `Projects / Elements / Cloud` с аккуратным отступом, живой фильтрацией, кнопкой очистки `✕` и без автооткрытия клавиатуры.
+- **Меню `Developer Settings`:** разблокирован скрытый переключатель `Developer Testing Override`, добавлена прямая кнопка открытия меню в настройках AM Extended.
+
+### Исправления
+- **Боковая панель:** скрыты лишние пункты `Privacy Settings`, `Help Center` и `Email Support`.
+
+---
+
+### What's New
+- **Delta updates (`AMDIFF01`):** the in-app updater now supports downloading a compact binary patch instead of the full APK, with strict `SHA-256` verification and automatic fallback to full APK download.
+- **Always-visible search on the Projects tab:** moved project search from the top-bar icon into a native inline search bar right above `Projects / Elements / Cloud` with clean spacing, live filtering, a `✕` clear button, and no auto-opening keyboard.
+- **`Developer Settings` menu:** unlocked the hidden `Developer Testing Override` toggle and added a direct 1-tap button in AM Extended settings.
+
+### Fixes
+- **Side drawer cleanup:** hidden `Privacy Settings`, `Help Center`, and `Email Support`.
+
 ## v0.2
 
 ### Новое
