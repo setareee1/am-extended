@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.4
+
+### Новое
+- **Нативный движок 2D-частиц и метаболов (`AM.particles`):** добавлен встроенный OpenGL ES 2.0 движок частиц (до `256` активных капель, детерминированная физика с гравитацией и сопротивлением среды для точного скраббинга вперёд/назад, аддитивное поле метаболов в уменьшенном буфере и поддержка пользовательских шейдеров с нормалями, бликами и рефракцией по фону композиции). Плагины `.amplugin` могут подключать собственные эффекты такого типа без пересборки APK.
+- **Управление жизненным циклом эффектов частиц:** при отключении или удалении плагина его зарегистрированные эффекты частиц автоматически выгружаются.
+
+---
+
+### What's New
+- **Native 2D particle & metaball engine (`AM.particles`):** added a built-in OpenGL ES 2.0 particle engine (up to `256` active droplets, deterministic analytical physics with gravity and drag for repeatable timeline scrubbing, downsampled additive metaball field, and custom plugin shaders with normals, specular highlights, and composition refraction). `.amplugin` plugins can register custom liquid/particle effects without rebuilding the APK.
+- **Automatic cleanup:** particle effects registered by a plugin are automatically unregistered when the plugin is disabled or deleted.
+
 ## v0.2.3
 
 ### Новое
