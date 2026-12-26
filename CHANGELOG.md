@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.3
+
+### Новое
+- **Нативный выбор файлов для плагинов `.amplugin` (`AM.ui.pickFile`):** добавлен встроенный системный выбор файлов с надёжным возвратом результата как с главного экрана, так и из меню **Плагины** (поддерживается `ACTION_OPEN_DOCUMENT` с резервным `ACTION_GET_CONTENT`, мультивыбор `ClipData` и получение имени файла).
+
+### Исправления
+- **Совместимость пикера файлов на Android 13/14:** устранена проблема с потерей результата (`RESULT_CANCELED`) в сторонних системных проводниках при выборе локальных файлов и патчей `.amdiff` из JS-плагинов.
+
+---
+
+### What's New
+- **Native file picker API for `.amplugin` plugins (`AM.ui.pickFile`):** added a built-in system file picker that reliably delivers the selected file URI and display name back to JS plugins from both the Home/Projects screen and the **Plugins** screen (`ACTION_OPEN_DOCUMENT` with `ACTION_GET_CONTENT` and `ClipData` fallback).
+
+### Fixes
+- **File picker reliability on Android 13/14:** fixed dropped picker results (`RESULT_CANCELED`) on OEM file selectors when plugins select local files or `.amdiff` update patches.
+
 ## v0.2.2
 
 ### Исправления
