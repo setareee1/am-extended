@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.2
+
+### Исправления
+- **Окно обновлений — кнопки всегда на месте:** длинный список изменений теперь прокручивается внутри ограниченной по высоте области с видимым скроллбаром и не выталкивает кнопки `Пропустить`, `Позже` и `Обновить` за нижний край экрана.
+- **Окно обновлений — форматированный текст:** добавлен встроенный рендер Markdown — заголовки, жирный и курсивный текст, встроенный код, маркированные и нумерованные списки, разделители и кликабельные ссылки отображаются аккуратно и с выравниванием по левому краю.
+- **Прокручиваемые диалоги:** длинные списки и сообщения в нативных диалогах мода теперь безопасно ограничиваются по высоте и прокручиваются без потери нижних кнопок действий.
+
+---
+
+### Fixes
+- **Update dialog — buttons always visible:** long release notes now scroll inside a height-capped area with a visible scrollbar so `Skip`, `Later`, and `Update` buttons are never pushed off the bottom of the screen.
+- **Update dialog — formatted Markdown notes:** added a built-in Markdown renderer for headings, bold/italic text, inline code and code blocks, bullet/numbered lists, horizontal dividers, and clickable links, left-aligned for easier reading.
+- **Scrollable native dialogs:** long messages and item lists inside mod dialogs now safely cap their height while keeping action buttons pinned at the bottom.
+
 ## v0.2.1
 
 ### Новое
