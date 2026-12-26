@@ -9,6 +9,7 @@
 
 ### Исправления
 - **Motion Blur (оптический поток):** исправлен поворот и переворот выходного видео (`90° / 180° / 270°`) — ориентация корректно считывается из метаданных и запекается в правильные размеры кадра без двойного поворота.
+- **Плагины `.amplugin` (доступ к Java/Android API):** исправлен сбой `NoClassDefFoundError` при запуске JS-плагинов, использующих `Packages.*` (теперь скрипты корректно работают с файлами, архивами и диалогами Android).
 - **Интеграция обновлений и расшаривания:** авторитеты `FileProvider` обновлены под отдельный пакет `com.amextended.motion`.
 
 > **Важно при переходе со старого пакета `com.alightcreative.motion`:** новый пакет устанавливается отдельно с чистыми данными. Заранее перенесите проекты и шрифты через ZIP-экспорт. Авторизация Google на отдельном пакете может быть недоступна.
@@ -22,9 +23,30 @@
 
 ### Fixes
 - **Motion Blur (Optical Flow):** fixed output video rotation/flip (`90° / 180° / 270°`) by reading metadata orientation reliably and baking upright frames into display dimensions without double rotation.
+- **`.amplugin` Java/Android interop:** fixed `NoClassDefFoundError` when JS plugins access `Packages.*` (scripts can now safely use Android files, ZIP archives, and dialogs).
 - **Updater & sharing:** updated `FileProvider` authorities for the standalone `com.amextended.motion` package.
 
 > **Note when migrating from `com.alightcreative.motion`:** the new package installs separately with clean data. Export your projects and fonts to ZIP before switching. Google sign-in may be unavailable on the standalone package.
+
+## v0.1.4.4
+
+### Новое
+- **Встроенный массовый экспорт проектов (ZIP / XML) и шрифтов (ZIP):** добавлен раздел **Инструменты → ЭКСПОРТ / БЭКАП** для удобного переноса всех проектов и шрифтов перед переходом на `v0.2` (`com.amextended.motion`).
+
+### Исправления
+- **Плагины `.amplugin` (доступ к Java/Android API):** исправлен сбой `NoClassDefFoundError` при запуске JS-плагинов, использующих `Packages.*`.
+
+> **Хотфикс для старого пакета `com.alightcreative.motion`:** ставится поверх `v0.1.4.3` без потери проектов, шрифтов и настроек.
+
+---
+
+### What's New
+- **Built-in bulk ZIP export for projects (XML) and fonts:** added **Tools → EXPORT / BACKUP** to easily migrate all projects and fonts before switching to `v0.2` (`com.amextended.motion`).
+
+### Fixes
+- **`.amplugin` Java/Android interop:** fixed `NoClassDefFoundError` when JS plugins access `Packages.*`.
+
+> **Hotfix for the legacy `com.alightcreative.motion` package:** installs directly over `v0.1.4.3` without losing projects, fonts, or settings.
 
 ## v0.1.4.3
 
