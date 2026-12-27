@@ -18,10 +18,17 @@ plugin_skill/
     ├── levels_ae.xml               # Simple color filter (slider, selector, switch, premultiplied alpha)
     ├── burn_film_ae.xml            # Procedural effect with seamless trigonometric fbmSmooth & trigGrain
     ├── burning_wipe_ae.xml         # Matte wipe transition with direction, flame rim & fbmSmooth
-    └── amplugin_starter/           # Minimal ready-to-pack .amplugin template (manifest.json + main.js)
+    ├── amplugin_starter/           # Minimal ready-to-pack .amplugin template (manifest.json + main.js)
+    │   ├── manifest.json
+    │   └── main.js
+    └── mercury_demo/               # Native GLES 2.0 ParticleEngine (AM.particles, v0.2.4+) template
         ├── manifest.json
-        └── main.js
+        ├── main.js
+        ├── README.md
+        └── effects/mercury_demo.xml
 ```
+
+**Up to date with AM Extended `v0.2.4` (`com.amextended.motion`)** — covers `AM.ui.pickFile` (`v0.2.3+`), `AM.particles` (`v0.2.4+`), external `effects/*.xml` in `.amplugin`, GL/multi-pass limits, and `DeltaPatcher` (`AMDIFF01`).
 
 ### How to Use with Any AI Agent
 
@@ -56,10 +63,17 @@ plugin_skill/
     ├── levels_ae.xml               # Простой цветовой фильтр (slider, selector, switch, premultiplied alpha)
     ├── burn_film_ae.xml            # Эффект с бесшовным тригонометрическим fbmSmooth и trigGrain
     ├── burning_wipe_ae.xml         # Переход-вайп с направлением, огненной кромкой и fbmSmooth
-    └── amplugin_starter/           # Минимальный шаблон .amplugin (manifest.json + main.js)
+    ├── amplugin_starter/           # Минимальный шаблон .amplugin (manifest.json + main.js)
+    │   ├── manifest.json
+    │   └── main.js
+    └── mercury_demo/               # Шаблон нативного движка частиц AM.particles (v0.2.4+)
         ├── manifest.json
-        └── main.js
+        ├── main.js
+        ├── README.md
+        └── effects/mercury_demo.xml
 ```
+
+**Актуально для AM Extended `v0.2.4` (`com.amextended.motion`)** — описаны `AM.ui.pickFile` (`v0.2.3+`), `AM.particles` (`v0.2.4+`), внешние `effects/*.xml` в `.amplugin`, лимиты GL/multi-pass и `DeltaPatcher` (`AMDIFF01`).
 
 ### Как использовать с любым ИИ-агентом
 

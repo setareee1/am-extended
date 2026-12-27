@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<effect
+    id="com.amextended.effects.mercury_demo"
+    name="Mr. Mercury (Demo)"
+    desc="Liquid metaball particle simulation powered by AM Extended ParticleEngine."
+    category="distortion"
+    tags="particles,liquid,mercury,metaball,refraction,raster"
+    overdraw="true"
+    max-overdraw="0.35">
+
+    <params>
+        <texture id="inputImg" srcType="content" />
+        <texture id="compImg" srcType="comp" />
+
+        <point id="producer" default="0.0,0.0" label="Producer" />
+        <spinner id="radiusX" default="0.06" min="0.0" max="0.5" step="0.005" label="Radius X" />
+        <spinner id="radiusY" default="0.06" min="0.0" max="0.5" step="0.005" label="Radius Y" />
+        <spinner id="birthRate" default="22.0" min="1.0" max="100.0" step="1.0" label="Birth Rate" />
+        <spinner id="longevity" default="1.8" min="0.1" max="8.0" step="0.05" label="Longevity (s)" />
+        <spinner id="velocity" default="0.28" min="0.0" max="2.0" step="0.01" label="Velocity" />
+        <spinner id="gravity" default="0.45" min="-2.0" max="2.0" step="0.02" label="Gravity" />
+        <spinner id="resistance" default="0.35" min="0.0" max="5.0" step="0.05" label="Resistance" />
+        <spinner id="direction" default="0.0" min="-180.0" max="180.0" step="1.0" label="Direction (°)" />
+        <spinner id="spread" default="360.0" min="0.0" max="360.0" step="1.0" label="Spread (°)" />
+        <spinner id="seed" default="1.0" min="0.0" max="1000.0" step="1.0" label="Seed" />
+
+        <spinner id="blobBirthSize" default="0.095" min="0.01" max="0.35" step="0.005" label="Blob Birth Size" />
+        <spinner id="blobDeathSize" default="0.028" min="0.005" max="0.35" step="0.005" label="Blob Death Size" />
+        <spinner id="downsample" default="2.0" min="1.0" max="8.0" step="1.0" label="Field Downsample" />
+
+        <spinner id="refraction" default="0.55" min="0.0" max="2.0" step="0.02" label="Refraction" />
+        <spinner id="lightAngle" default="-45.0" min="-180.0" max="180.0" step="1.0" label="Light Angle (°)" />
+        <slider id="metal" default="0.85" min="0.0" max="1.0" label="Metal" type="percent" />
+        <slider id="specular" default="0.90" min="0.0" max="2.0" label="Specular" type="percent" />
+        <slider id="shading" default="0.65" min="0.0" max="1.0" label="Shading" type="percent" />
+        <slider id="threshold" default="0.38" min="0.05" max="0.95" label="Metaball Threshold" type="percent" />
+        <slider id="softness" default="0.12" min="0.01" max="0.45" label="Edge Softness" type="percent" />
+    </params>
+
+    <!-- Fallback shader used only if the JS plugin is disabled -->
+    <shader type="fragment" precision="medium"><![CDATA[
+        void main() {
+            gl_FragColor = texture2DCv(inputImg.texture, acScreenNorm);
+        }
+    ]]></shader>
+</effect>

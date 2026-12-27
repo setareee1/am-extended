@@ -1,0 +1,11 @@
+{
+  "id": "com.amextended.plugins.mercury_demo",
+  "name": "CC Mr. Mercury Demo",
+  "version": "1.0.0",
+  "author": "AM Extended",
+  "main": "main.js",
+  "effects": [
+    "effects/mercury_demo.xml"
+  ],
+  "description": "Template plugin demonstrating native GLES 2.0 ParticleEngine: liquid metaballs, 4-tap normals, Blinn-Phong specular, and background refraction."
+}
