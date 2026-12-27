@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.2.5.1
+
+### Новое
+- **Повышенная чёткость групп (Precomp / Group):** в настройках AM Extended появился переключатель качества групп при экспорте — **`1×`**, **`1.5×`** (по умолчанию) и **`2×`**.
+- **Рендер групп в реальном пиксельном разрешении:** снято внутреннее ограничение по логическому размеру проекта/группы во всех режимах (`PLAY` / `PAUSE` / `EXPORT`), благодаря чему группы сохраняют детализацию при экспорте в 2K/4K, масштабе выше `100%` и поворотах.
+
+### Исправления
+- **Устранены зависания на тяжёлом и долгом экспорте (`Max` + `2×`):** отключён каскадный supersampling для вложенных групп (для них всегда используется `1×`), добавлен безопасный потолок размера буфера (`2560 px` по стороне / `4.8 Мпикс`) и выравнивание размеров до кратности `16 px` для стабильного переиспользования видеопамяти.
+- **Исправлены чёрные кадры на группах при экспорте:** устранён конфликт генерации mipmaps между родительской и вложенной группами (изоляция по стеку), трилинейная фильтрация ограничена текстурами со сторонами-степенями двойки (для остальных используется `GL_LINEAR`), порог срабатывания установлен на `0.75` с отключением на мелких буферах `< 256 px`. Также добавлена проверка полноты буфера с безопасным откатом на `1×`.
+- **Исправлено залипание статичных групп в низком разрешении:** кэш групп в редакторе больше не возвращает старую мыльную текстуру при увеличении масштаба, а при экспорте всегда выполняется чистый рендер нужного размера.
+
+---
+
+### What's New
+- **Higher-sharpness groups (Precomp / Group):** added a group export quality selector in AM Extended settings — **`1×`**, **`1.5×`** (default), and **`2×`**.
+- **True pixel-density group rendering:** removed the stock logical-size cap across `PLAY`, `PAUSE`, and `EXPORT` so groups stay crisp at 2K/4K export, scale above `100%`, and rotated layers.
+
+### Fixes
+- **Fixed hangs during heavy/long exports (`Max` + `2×`):** disabled cascading supersampling on nested groups (always `1×`), enforced a safe buffer ceiling (`2560 px` max side / `4.8M px`), and quantized buffer dimensions to `16 px` multiples for reliable GPU memory pool reuse.
+- **Fixed black frames on groups during export:** fixed nested-group mipmap tracking (now stack-isolated instead of overwritten), restricted trilinear mipmaps strictly to power-of-two textures (using `GL_LINEAR` for NPOT) with a `0.75` threshold and `< 256 px` cutoff, and added framebuffer completeness checks with automatic fallback to safe `1×` sizing.
+- **Fixed stale low-resolution cached groups:** static groups in the editor no longer get stuck at an earlier smaller resolution when zoomed in, and export always renders fresh buffers at the target resolution.
+
 ## v0.2.5
 
 ### Новое
