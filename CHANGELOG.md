@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.4.3
+
+### Новое
+- **Встроенный каталог DaFont в разделе шрифтов:** в боковом меню выбора шрифтов (рядом с **Импорт шрифтов** и **Массовый импорт шрифтов**) появился пункт **DaFont**.
+  - Нативное светлое окно с поиском (по кнопке и с задержкой при вводе), очисткой строки и быстрыми категориями: **Топ**, **Новые**, **Рукописные**, **Декор**, **Базовые**, **Готика**, **Техно**.
+  - Карточки шрифтов с названием, автором, категорией, лицензией, размером файла и фоновой загрузкой превью (с кэшированием в памяти).
+  - Установка `.ttf` / `.otf` из `.zip` в **1 клик** прямо в пользовательские шрифты приложения с мгновенным обновлением списка, пагинацией (**Загрузить ещё**) и кнопкой **Повторить** при ошибке сети.
+
+### Исправления
+- **Надёжное скачивание архивов и редиректов:** устранена ошибка установки заголовков при скачивании шрифтов с DaFont, а также улучшен разбор названий, категорий и символов кодировки `windows-1252`.
+
+> **Дельта-обновление (`AMDIFF01`):** патч `patch_0.2.4.2_to_0.2.4.3.amdiff` весит **1.63 МБ** вместо **104.78 МБ** (экономия **98.4%**).
+
+---
+
+### What's New
+- **Built-in DaFont catalog in the font browser:** a new **DaFont** item has been added to the font browser sidebar alongside **Import Fonts** and **Batch Import Fonts**.
+  - Native light browser dialog with debounced search, clear button, and quick category chips: **Top**, **New**, **Script**, **Fancy**, **Basic**, **Gothic**, **Techno**.
+  - Font cards display title, author, category, license badge, archive size, and asynchronously loaded previews (cached in memory).
+  - One-tap installation of `.ttf` / `.otf` fonts from `.zip` archives straight into your user fonts with instant list refresh, **Load more** pagination, and **Retry** handling on network errors.
+
+### Fixes
+- **Reliable font downloads & parsing:** fixed request header handling during font archive downloads and redirects, and polished title/category parsing and `windows-1252` character decoding.
+
+> **Delta update (`AMDIFF01`):** `patch_0.2.4.2_to_0.2.4.3.amdiff` is **1.63 MB** vs **104.78 MB** full APK (**98.4%** smaller).
+
 ## v0.2.4.2
 
 ### Новое
