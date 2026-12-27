@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.2.4.1
+
+### Новое
+- **«Поделиться → AM Extended» для `.xml`:** приложение теперь отображается в системном меню Share при отправке `.xml`-файлов (поддерживаются `text/xml`, `application/xml`, `application/zip` и `.xml` с типом `application/octet-stream`), а импортер корректно подхватывает файл из `Intent` / `EXTRA_STREAM` / `ClipData` и определяет MIME по имени и содержимому.
+- **Меню выбора действия при экспорте одиночного XML (`Export XML`):** перед системной отправкой открывается нативное окно с четырьмя действиями: **Сохранить** (`Download/AM_Extended/XML` с автонумерацией `(1)`, `(2)` при совпадении имени), **Сохранить как...** (выбор любой папки), **Поделиться** (стандартный системный выбор приложения) и **Отмена**. Пакетный ZIP-экспорт не затронут.
+
+### Документация
+- **Обновлён `plugin_skill/` под `v0.2.4`:** добавлены описания `AM.ui.pickFile`, `AM.particles`, `DeltaPatcher`, ограничений GL/XML и шаблон `examples/mercury_demo/`.
+
+> **Дельта-обновление (`AMDIFF01`):** патч `patch_0.2.4_to_0.2.4.1.amdiff` весит **4.30 МБ** вместо **104.76 МБ** (экономия **95.9%**).
+
+---
+
+### What's New
+- **Share → AM Extended for `.xml` files:** the app now appears in Android's Share menu for `.xml` files (`text/xml`, `application/xml`, `application/zip`, and `.xml` files shared as `application/octet-stream`), safely resolving `Intent` data / `EXTRA_STREAM` / `ClipData` and normalizing MIME types by filename and file header.
+- **Native `Export XML` action sheet for single projects:** exporting a single project to XML now opens a native menu with **Save** (`Download/AM_Extended/XML` with `(1)`, `(2)` deduplication), **Save As** (pick any folder), **Share** (standard system chooser), and **Cancel**. Batch ZIP export is unchanged.
+
+### Docs
+- **Updated `plugin_skill/` for `v0.2.4`:** documented `AM.ui.pickFile`, `AM.particles`, `DeltaPatcher`, GL/XML limits, and bundled the `examples/mercury_demo/` template.
+
+> **Delta update (`AMDIFF01`):** `patch_0.2.4_to_0.2.4.1.amdiff` is **4.30 MB** vs **104.76 MB** full APK (**95.9%** smaller).
+
 ## v0.2.4
 
 ### Новое
