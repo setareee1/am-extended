@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.2.4.2
+
+### Новое
+- **Расширенная сортировка проектов:** на вкладке **Проекты** добавлены **7 режимов сортировки** с единым светлым диалогом выбора и отображением текущего режима прямо на чипе:
+  - **Дата изменения** — сохраняет привычные заголовки дат (включая обратный порядок ↑);
+  - **Имя** — естественная числовая сортировка (`Project 2` идёт перед `Project 10`);
+  - **Длительность**;
+  - **Размер** (файл проекта + связанные медиафайлы);
+  - **Разрешение** (площадь кадра, при равенстве — по ширине);
+  - **FPS**;
+  - **Слои** (подсчёт слоёв в фоне с кэшированием по времени изменения проекта — без тормозов при прокрутке).
+- **Переключатель направления `↑ / ↓`:** выбранный режим и направление сортировки сохраняются между перезапусками приложения. Закреплённые проекты всегда остаются сверху, а заголовки дат отображаются только в режиме **Дата изменения**.
+
+> **Дельта-обновление (`AMDIFF01`):** патч `patch_0.2.4.1_to_0.2.4.2.amdiff` весит **6.50 МБ** вместо **104.77 МБ** (экономия **93.8%**).
+
+---
+
+### What's New
+- **Extended project sorting:** the **Projects** tab now supports **7 sorting modes** via a unified native light picker dialog, with the active mode and direction shown right on the sort chip:
+  - **Modified** — keeps familiar date section headers (recomputed dynamically in ascending order `↑`);
+  - **Name** — natural numeric sorting (`Project 2` comes before `Project 10`);
+  - **Duration**;
+  - **Size** (project file + linked media dependencies);
+  - **Resolution** (pixel area, tie-broken by width);
+  - **FPS**;
+  - **Layers** (counted in the background and cached per project modification time for smooth scrolling).
+- **Direction toggle (`↑ / ↓`):** your chosen sort mode and direction persist across app restarts. Pinned projects always stay on top, and date headers are shown only in **Modified** mode.
+
+> **Delta update (`AMDIFF01`):** `patch_0.2.4.1_to_0.2.4.2.amdiff` is **6.50 MB** vs **104.77 MB** full APK (**93.8%** smaller).
+
 ## v0.2.4.1
 
 ### Новое
