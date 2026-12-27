@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.4.4
+
+### Исправления
+- **Ориентация видео в проектах AfterMotionZ (`|nmup:90` / `180` / `270`):** исправлено отображение вертикальных и повёрнутых видео в проектах, перенесённых массовым импортом из `.zip` / `.xml` (включая уже импортированные проекты без повторной загрузки). Видео теперь отображаются прямо и без растяжения, с полным сохранением эффектов, масок, кейфреймов и наклона слоя; фото-слои, заменившие старое видео, и обычные проекты Alight Motion не затрагиваются.
+- **Сохранение ориентации при экспорте XML:** при экспорте проекта приложение теперь безопасно дочитывает ориентацию и размеры медиафайлов с диска, если их нет в кэше (с резервным пропуском, если файл недоступен), чтобы `<media orientation="...">` не терялся.
+- **Исправление релинкинга и замены медиа:** предотвращён повторный поворот на бок (`90°`/`270°`), когда метаданные исходного файла потеряны при переносе проекта; исправлена обработка разворота на `±180°` (больше не меняются местами ширина и высота фигуры).
+- **Обновление кэша метаданных медиа:** исправлено слияние записей — более свежие данные о файле больше не отбрасываются, а существующие непустые поля не перезаписываются пустыми.
+
+---
+
+### Fixes
+- **Video orientation in AfterMotionZ projects (`|nmup:90` / `180` / `270`):** fixed rotated/sideways videos in projects imported via batch `.zip` / `.xml` (including already-imported projects without re-importing). Videos now render upright with accurate framing while preserving effects, masks, keyframes, and layer tilt; replaced PNG layers and standard Alight Motion projects are unaffected.
+- **Preserve orientation metadata on XML export:** exporting a project now safely probes source files for missing orientation and dimensions when the cache is cold (gracefully skipping missing or inaccessible files) so `<media orientation="...">` is preserved.
+- **Safer media relinking & replacement:** prevented double `90°`/`270°` rotation when original media metadata is missing after transferring a project, and fixed `±180°` handling so shape width and height are no longer swapped.
+- **Media metadata cache merging:** fixed inverted freshness comparison so newer metadata is retained without overwriting existing non-null fields with empty values.
+
 ## v0.2.4.3
 
 ### Новое
