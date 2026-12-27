@@ -1,5 +1,51 @@
 # Changelog
 
+## v0.2.5
+
+### Новое
+- **Встроенный эффект «Срез времени (история)» (`Time Slice`):** многокадровый эффект с кольцевым буфером истории до **48 кадров** на одном слое (работает как при предпросмотре, так и при экспорте). Поддерживает 4 формы (`Горизонт`, `Вертикаль`, `Радиальный`, `Угол`), настройку количества слайсов (`2–32`), задержки в кадрах, паттерна (`Linear`, `Reverse`, `Center Out`, `Random`), направления (`Past` / `Future`), угла, центра (`-100%..200%`), растушёвки и смешивания (`Mix`) с поддержкой ключевых кадров.
+- **4 обновлённых альфа-перехода (wipe) с единым качеством рендера:**
+  - **`S_WipeWeave`** — переплетённые веретенообразные нити (остроконечные штрихи) со скоростью движения, градиентом волны, направлением перехода, обводкой и свечением.
+  - **`Grid Wipe`** — сеточный переход в режимах `Doors`, `Radial` и `Rectangular` со встроенной тенью внутри проёмов.
+  - **`S_WipePixelate`** — пиксельный переход с углом, частотой пикселей, `Chunky`-краем и `seed`.
+  - **`S_WipePlasma`** — фрактальный плазменный переход со слоями, фазовой анимацией, обводкой и свечением.
+- **Встроенный эффект `S_TextureFlux`:** процедурная жидкая/ячеистая текстура в стиле Sapphire с пузырьковым искажением (`bubble warp`), плавным морфингом во времени, градиентом до 5 цветов, регулировкой `Hue`/`Saturation` и 6 режимами наложения (`Combine`).
+- **Нативная библиотека графиков (Easing Library) в тёмном стиле Alight Motion:**
+  - В редакторе кривых появилась кнопка **`+`** на левой боковой панели для сохранения текущего графика и открытия библиотеки, а в разделе **Перемещение и изменение** долгое нажатие на кнопку графиков открывает библиотеку напрямую.
+  - Включает **10 встроенных пресетов** (`Ease`, `Ease In`, `Ease Out`, `Ease In Out`, `Quint`, `Expo`, `Circ`, `Back In`, `Back Out`, `Sharp Snap`), пользовательские пресеты с мини-превью кривой, переключатель показа встроенных пресетов (сохраняется между запусками), компактную ширину меню и нативную анимацию открытия/закрытия.
+- **Улучшенное качество видео-экспорта (в настройках AM Extended):** добавлен выбор режима качества — **Standard** (стандартный), **Ultra** (по умолчанию: **60 Мбит/с** для H.264 / **40 Мбит/с** для HEVC на `1080p60`) и **Max** (**80 / 55 Мбит/с**). Включены профили **High** (H.264) / **Main** (HEVC), переменный битрейт (`VBR`), ключевой кадр каждую секунду и цветовые теги **BT.709** (Android 7.0+) с автоматической проверкой возможностей энкодера и безопасным откатом на стандартный формат. В окне экспорта теперь отображается реальный итоговый битрейт.
+
+### Улучшения
+- **Анимированные обложки для всех новых эффектов:** добавлены превью и фоновые иконки для `Time Slice`, `S_WipeWeave`, `Grid Wipe`, `S_WipePixelate`, `S_WipePlasma` и `S_TextureFlux`.
+- **Очистка каталога эффектов от дублей:** старые версии вайп-переходов скрыты из списка (при этом сохранена обратная совместимость с уже созданными проектами), а из названий новых версий убрана приставка `Pro`.
+
+### Исправления
+- Исправлены сбои OpenGL при одновременной работе с буфером истории кадров в разных контекстах, исключено загрязнение кэша при отрисовке миниатюр проектов.
+- Исправлено чтение целочисленных параметров в `Time Slice`, чтобы все ползунки корректно применялись при изменении.
+
+---
+
+### What's New
+- **Built-in `Time Slice (History)` effect:** multi-frame time-slice effect with a ring buffer of up to **48 frames** on a single layer (works in both preview and offline export). Supports 4 shapes (`Horizontal`, `Vertical`, `Radial`, `Angle`), slice count (`2–32`), per-slice frame delay, patterns (`Linear`, `Reverse`, `Center Out`, `Random`), direction (`Past` / `Future`), angle, center (`-100%..200%`), feathering, and premultiplied `Mix` with keyframe support.
+- **4 upgraded alpha wipe transitions:**
+  - **`S_WipeWeave`** — interwoven needle/spindle strands with animated speed, directional wave gradient, transition direction, border, and glow.
+  - **`Grid Wipe`** — grid transition with `Doors`, `Radial`, and `Rectangular` modes plus built-in inner `Drop Shadow`.
+  - **`S_WipePixelate`** — pixelated wipe with angle, pixel frequency, chunky edge, and seed.
+  - **`S_WipePlasma`** — fractal plasma wipe with strata layers, phase animation, border, and glow.
+- **Built-in `S_TextureFlux` effect:** Sapphire-style procedural fluid/cellular texture with gradient bubble warping, time-based morphing, up to 5-stop color ramp, `Hue`/`Saturation` controls, and 6 `Combine` modes.
+- **Native dark Easing Library (Flow-style):**
+  - Added a **`+`** button to the Curve Editor side panel to save the current curve or open the library, and a long-press shortcut on the easing button inside **Move & Transform**.
+  - Ships with **10 built-in presets** (`Ease`, `Ease In`, `Ease Out`, `Ease In Out`, `Quint`, `Expo`, `Circ`, `Back In`, `Back Out`, `Sharp Snap`), custom presets with live curve previews, a persistent toggle to show/hide built-in presets, compact popup width, and native Alight Motion open/close animations.
+- **Higher-quality video export presets (in AM Extended settings):** added **Standard** (stock), **Ultra** (default: **60 Mbps** H.264 / **40 Mbps** HEVC at `1080p60`), and **Max** (**80 / 55 Mbps**). Enables **High** (H.264) / **Main** (HEVC) profiles, `VBR` rate control, `1s` keyframe interval, and **BT.709** color tags (Android 7.0+) with automatic hardware encoder capability checks and safe fallback to the stock format. The export screen now displays the actual boosted bitrate.
+
+### Improvements
+- **Animated thumbnails for all new effects:** generated animated WebP previews and background thumbnails for `Time Slice`, `S_WipeWeave`, `Grid Wipe`, `S_WipePixelate`, `S_WipePlasma`, and `S_TextureFlux`.
+- **Cleaner effects catalog:** hid duplicate legacy wipe transitions from the browser (while keeping backward compatibility for existing projects) and removed the `Pro` suffix from the new versions.
+
+### Fixes
+- Fixed OpenGL context conflicts with the frame history buffer and prevented project/layer thumbnail renders from polluting the frame cache.
+- Fixed integer parameter reading in `Time Slice` so all sliders respond accurately.
+
 ## v0.2.4.4
 
 ### Исправления
