@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.2.5.3
+
+### Новое
+- **Расширенный API редактора для `.amplugin`-плагинов:**
+  - Динамическая регистрация собственных пунктов в контекстном меню `⋮` выбранного слоя (с автоматической очисткой при отключении или удалении плагина).
+  - Клонирование слоёв с пересозданием состояния движка, автоматическая группировка по границам элементов и чтение списка слоёв/параметров сцены (`width`, `height`, `fps100`, `startTime`/`endTime`).
+  - Добавление и обновление эффектов сразу на нескольких слоях с сохранением существующих параметров (значения по умолчанию задаются только при создании нового эффекта) и полной поддержкой ключевых кадров с кривыми `CubicBezierEasing` — всё применяется **одним шагом Undo / Redo**.
+  - Поддержка доступа к активному экрану и тёмной темы диалогов редактора из плагинов.
+- **Плагин `slice_tool.amplugin` (`v1.3.0`, прикреплён к релизу):**
+  - Нарезка выбранного слоя на полосы через встроенный `Wipe`: режимы **`Вертикально`** и **`Горизонтально`**, ползунок `2–30` + ручной ввод **любого** целого числа полос `≥ 2`, инверсия порядка (`→/←`, `↓/↑`) и обёртка в группу в один шаг **Undo / Redo**.
+  - Режим **«Лесенка Flip (0° → 90° → 180°)»** (`Flip Stagger`) — как переключатель прямо при нарезке и как отдельный пункт в меню `⋮` для уже нарезанных слоёв `Slice 1 .. Slice N` (кривые `(0.65, 0.00, 1.00, 1.00)` и `(0.00, 0.00, 0.35, 1.00)`, ось по умолчанию `90°`).
+  - Настройка распределения средних кейфреймов: **`Авто`** или **`Шаг`** в **кадрах** или **мс** (ползунок + ручной ввод, автоконвертация при смене единиц, подсказка `кадры ↔ мс` с учётом FPS сцены) и переключатель порядка `1 → N` / `N → 1`.
+
+### Исправления
+- **Читаемые сообщения об ошибках в плагинах:** в APK включены языковые ресурсы JS-движка Rhino, а ошибки плагинов и колбэков теперь форматируются и логируются в понятном виде вместо сбоя `MissingResourceException`.
+- **Цвета в `slice_tool.amplugin`:** все 32-битные ARGB-цвета приведены к знаковому `int` (`| 0`) для корректной работы в Rhino.
+
+---
+
+### What's New
+- **Expanded editor API for `.amplugin` plugins:**
+  - Dynamic registration of custom items in the selected layer's `⋮` context menu, with automatic cleanup when a plugin is disabled or removed.
+  - Layer cloning with engine-state recreation, automatic grouping using element bounds, and scene/layer inspection (`width`, `height`, `fps100`, `startTime`/`endTime`).
+  - Batch adding and updating effects across multiple layers while preserving existing parameters (default values apply only when creating a new effect), plus full support for keyframed parameters with `CubicBezierEasing` curves — all committed as a **single Undo / Redo step**.
+  - Active screen access and native dark editor dialog styling exposed to plugins.
+- **`slice_tool.amplugin` (`v1.3.0`, attached to this release):**
+  - Splits the selected layer into strips using built-in `Wipe`: **`Vertical`** and **`Horizontal`** modes, `2–30` slider synced with manual input for **any** integer count `≥ 2`, reversed order (`→/←`, `↓/↑`), and optional group wrapping in a single **Undo / Redo** step.
+  - **Flip Stagger (`0° → 90° → 180°`)** preset available both as a toggle during slicing and as a standalone `⋮` menu item for existing `Slice 1 .. Slice N` layers (curves `(0.65, 0.00, 1.00, 1.00)` and `(0.00, 0.00, 0.35, 1.00)`, default axis `90°`).
+  - Configurable middle-keyframe spacing: **`Auto`** or fixed **`Step`** in **frames** or **ms** (slider + manual input, automatic unit conversion, live `frames ↔ ms` hint using scene FPS) and `1 → N` / `N → 1` order toggle.
+
+### Fixes
+- **Readable plugin error messages:** bundled the Rhino JS engine message resource files into the APK and improved error/callback formatting and logging instead of failing with `MissingResourceException`.
+- **Colors in `slice_tool.amplugin`:** coerced all 32-bit ARGB hex colors to signed `int` (`| 0`) for Rhino compatibility.
+
 ## v0.2.5.2
 
 ### Новое
