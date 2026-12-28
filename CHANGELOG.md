@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.2.5.2
+
+### Новое
+- **Авторасстановка битов (Auto-Beat):** в контекстное меню `⋮` выбранного аудио- или видеослоя со звуком добавлен пункт **«Авто-биты»**.
+  - Анализ аудио выполняется на устройстве через `MediaExtractor` / `MediaCodec` (моно PCM `16 kHz`, без дополнительных библиотек) с использованием энергии низких частот (`40–150 Гц`), `Spectral Flux` и адаптивного порога.
+  - Два режима с разными цветами закладок на таймлайне: **`Beats 1 · Сильные`** (фокус на кик/бас, цвет 1) и **`Beats 2 · Частые`** (кик + атаки/транзиенты, цвет 2).
+  - Кэширование кривой анализа: ползунок чувствительности и переключение режимов мгновенно обновляют счётчик найденных меток без повторного декодирования.
+  - Учитываются обрезка (`in`/`out`), смещение на таймлайне и зацикливание слоя с привязкой к кадрам.
+  - Опция «Очистить старые закладки», применение всей расстановки одним шагом **Undo / Redo**, безопасная обработка слоёв без аудиодорожки и ошибок декодирования.
+  - Диалог оформлен в нативной тёмной теме редактора (`AmNativeDialog` dark).
+- **Тёмная тема для браузера DaFont:** диалог поиска, предпросмотра и установки шрифтов переведён на нативную тёмную палитру редактора с инверсией превью-изображений для удобной читаемости.
+
+### Исправления
+- **Контекстное меню проектов:** исправлен вылет при открытии меню по кнопке `...` и добавлено ограничение смещения по вертикали, чтобы меню не уходило под строку поиска.
+- **Меню разрешения превью (`Full` / `1/2` / `1/4` / `1/6` / `1/8` / `1/10` / `1/12`):** переведено на нативную тёмную тему редактора с компактной шириной по самому длинному пункту и плавной анимацией открытия/закрытия.
+
+---
+
+### What's New
+- **Auto-Beat (Beat Sync):** added an **Auto Beats** option to the `⋮` context menu of any selected audio layer or video layer with audio.
+  - Runs on-device audio analysis via `MediaExtractor` / `MediaCodec` (mono `16 kHz` PCM, no extra native libraries) combining low-band energy (`40–150 Hz`), `Spectral Flux`, and an adaptive threshold.
+  - Two modes with distinct timeline bookmark colors: **`Beats 1 · Strong`** (kick/bass focus, bookmark color 1) and **`Beats 2 · Dense`** (kick + attacks/transients, bookmark color 2).
+  - Cached onset curve: adjusting the sensitivity slider or switching modes updates the beat count instantaneously without re-decoding audio.
+  - Respects clip trim (`in`/`out`), timeline offset, and looping with frame snapping.
+  - Includes a toggle to clear existing bookmarks, applies all bookmarks as a single **Undo / Redo** step, and gracefully handles layers without audio tracks or decode errors.
+  - Styled in the native dark editor theme (`AmNativeDialog` dark).
+- **Dark theme for DaFont browser:** restyled the font search, preview, and install dialog to match the native dark editor palette with inverted preview images for readability.
+
+### Fixes
+- **Projects context menu:** fixed a crash when opening the `...` menu and clamped its vertical offset so it no longer clips under the inline search bar.
+- **Preview resolution menu (`Full` / `1/2` / `1/4` / `1/6` / `1/8` / `1/10` / `1/12`):** updated to the native dark editor theme with compact width fitted to the longest item and native open/close animations.
+
 ## v0.2.5.1
 
 ### Новое
