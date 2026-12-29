@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.7.3
+
+### Улучшения
+- **Улучшенный детектор битов (Авто-биты):** алгоритм полностью переработан без увеличения размера APK — добавлены фильтрация частот перед анализом, повышенное частотное разрешение (`22.05 кГц`, `FFT 1024`), компенсация центра окна анализа, разделение на 3 частотные полосы (бас/кик, середина/снейр, высокие/хэты) с медианным адаптивным порогом, а также оценка темпа (BPM `60–180`) и динамическое программирование по музыкальной сетке. Маркеры точнее попадают в реальные удары на синкопах, 808-х и тихих частях трека в обоих режимах (`Beats 1` / `Beats 2`).
+
+### Исправления
+- **Панель громкости в редакторе:** добавлена вертикальная прокрутка с комфортным нижним отступом, поэтому **`Volume`**, **`Fade In`**, **`Fade Out`** и выбор кривой затухания гарантированно доступны целиком на любых экранах и масштабах шрифта; горизонтальное перетаскивание ползунков защищено от случайного перехвата прокруткой.
+
+---
+
+### Improvements
+- **Improved beat detection (Auto Beats):** reworked the DSP algorithm with zero APK size increase — added anti-aliasing low-pass filtering, higher frequency resolution (`22.05 kHz`, `FFT 1024`), window-center timing alignment, 3-band onset detection (sub/kick, mid/snare, high/hat) with an adaptive local median threshold, plus BPM estimation (`60–180 BPM`) and dynamic programming beat tracking. Markers now lock accurately to drum transients across syncopation, 808s, and quiet passages in both modes (**Beats 1** / **Beats 2**).
+
+### Fixes
+- **Editor Volume panel:** added vertical scrolling with bottom padding so **Volume**, **Fade In**, **Fade Out**, and curve selector chips are always fully reachable on any screen size or font scale, while preventing scroll interception during horizontal slider dragging.
+
 ## v0.2.7.2
 
 ### Исправления
