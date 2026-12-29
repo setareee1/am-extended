@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.7.7
+
+### Новое
+- **API для чтения и редактирования текста внутри групп (`AM.editor`):** расширен движок расширений — добавлены методы `getGroupTexts(elementId)` (рекурсивный обход текстовых слоёв во вложенных сценах с возвратом `{ id, name, text, path }`), `setTextInGroup(groupId, textElementId, newText)` и пакетный `setTextsInGroup(groupId, updates)` для обновления нескольких текстовых слоёв внутри групп и подгрупп **за 1 шаг Undo/Redo** с сохранением шрифта, размера, выравнивания и ширины переноса.
+- **Умный фильтр контекстного меню слоёв:** в `AM.editor.registerLayerMenuItem(...)` и `LayerMenuRegistry` добавлен опциональный флаг `requireNestedText`, позволяющий показывать пользовательский пункт меню `⋮` только для групп, внутри которых есть текстовые слои (включая вложенные группы).
+
+---
+
+### New
+- **Group text read/edit API (`AM.editor`):** extended the runtime scripting API with `getGroupTexts(elementId)` (recursive traversal of text layers inside nested scenes, returning `{ id, name, text, path }`), `setTextInGroup(groupId, textElementId, newText)`, and batched `setTextsInGroup(groupId, updates)` to update multiple text layers across groups and sub-groups in a **single Undo/Redo step** while preserving font, size, alignment, and wrap width.
+- **Smart layer menu filter:** added an optional `requireNestedText` flag to `AM.editor.registerLayerMenuItem(...)` and `LayerMenuRegistry` so custom `⋮` overflow items can be shown only on groups containing text layers (including nested sub-groups).
+
 ## v0.2.7.6
 
 ### Новое
