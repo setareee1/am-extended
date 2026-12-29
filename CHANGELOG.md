@@ -1,5 +1,51 @@
 # Changelog
 
+## v0.2.6
+
+### Новое
+- **Встроенная панель аудио в редакторе (в тёмной теме Alight Motion):**
+  - Во вкладку **Скорость** добавлен компактный переключатель **«Наследовать тон (Pitch)»**, синхронизированный с настройками AM Extended (при включении звук следует за скоростью с пропорциональным изменением тона, при выключении — заглушается при скорости `≠ 1×`).
+  - Во вкладку **Громкость** добавлены ползунки **Fade In / Fade Out** (в мс) и выбор кривой затухания (**`Linear`**, **`Ease In-Out`**, **`Smooth`**) с сохранением базовой громкости слоя — применяется **одним шагом Undo / Redo**.
+  - Размещение обеих панелей выполнено через выделенные нативные слоты разметки без наложения на кнопки обрезки и ползунок.
+- **Переключатель скорости звука в настройках AM Extended** и расширение API для плагинов (`setElementGain`, `setElementSpeed`, `copyElementSpeed`).
+- **Обновлённый плагин `slice_tool.amplugin` (`v1.4.4`, прикреплён к релизу):**
+  - Все настройки **Flip Stagger** (включая **`Авто` / `Шаг`** в кадрах или мс) перенесены прямо в основной диалог **Slice Tool** — в меню `⋮` остаётся только один пункт.
+  - Добавлен переключатель направления переворота: **`→ Вправо`** (`0° → 90° → 180°`) / **`← Влево`** (`0° → -90° → -180°`).
+
+### Исправления
+- **Звук на изменённой скорости (включая `4×`):**
+  - Включена передача реальной кривой скорости в аудиодвижок вместо жёсткого `1.0×` и исправлена инвертированная проверка `NaN` в расчёте коэффициента ресемплинга, из-за которой скорость сбрасывалась в `1.0×`.
+  - Устранены вылеты на `4×` скорости: при нехватке кадров после ресемплинга остаток дополняется тишиной вместо сбоя, а отсутствие источника вне диапазона безопасно возвращает тишину нужной длины.
+  - Убраны временные диагностические логи аудиодвижка из релизной сборки.
+- **Мыльное качество превью на паузе:** при остановке воспроизведения, в конце клипа и после перемотки таймлайна адаптивный делитель разрешения теперь сбрасывается обратно в **`Full`** с принудительной перерисовкой кадра.
+- **Исправления `slice_tool.amplugin`:**
+  - Переход на актуальный эффект отражения (`flip3`) устранил сброс масштаба и смещение слоёв при включённой `Flip`-лесенке.
+  - Для горизонтальной нарезки исправлена ось переворота (`0°`) и устранён конфликт двойной инверсии в режиме **«Снизу вверх»**.
+  - Исправлено дублирование идентификаторов полос при нарезке перед группировкой.
+
+---
+
+### What's New
+- **Built-in audio controls in the editor (native dark Alight Motion theme):**
+  - Added a compact **Inherit pitch** toggle inside the **Speed** panel, synced with AM Extended settings (when enabled, audio follows clip speed with proportional pitch shift; when disabled, audio is muted at speed `≠ 1×`).
+  - Added **Fade In / Fade Out** sliders (ms) and curve presets (**`Linear`**, **`Ease In-Out`**, **`Smooth`**) inside the **Volume** panel while preserving the layer's base volume — applied in a **single Undo / Redo step**.
+  - Both panels mount into dedicated native layout slots with zero overlap against trim controls or sliders.
+- **Audio speed toggle in AM Extended settings** plus expanded plugin APIs (`setElementGain`, `setElementSpeed`, `copyElementSpeed`).
+- **Updated `slice_tool.amplugin` (`v1.4.4`, attached to this release):**
+  - Merged all **Flip Stagger** options (including **`Auto` / `Step`** in frames or ms) directly into the main **Slice Tool** dialog, leaving a single item in the `⋮` layer menu.
+  - Added a flip rotation direction toggle: **`→ Right`** (`0° → 90° → 180°`) / **`← Left`** (`0° → -90° → -180°`).
+
+### Fixes
+- **Audio at non-`1×` speeds (including `4×`):**
+  - Passed the real speed curve into the audio engine instead of hardcoded `1.0×` and fixed an inverted `NaN` check in resample ratio clamping that was resetting every valid speed back to `1.0×`.
+  - Fixed crashes at `4×` speed: short resampled tails are now padded with silence instead of throwing, and skipped out-of-range sources safely yield silence of the exact duration.
+  - Removed temporary audio debug logging for the release build.
+- **Blurry paused preview:** pausing playback, reaching the end of a clip, or finishing a timeline scrub now resets the adaptive resolution divisor back to **`Full`** and forces a clean redraw.
+- **`slice_tool.amplugin` fixes:**
+  - Switched to the current flip effect (`flip3`), preserving layer scale and position when **Flip Stagger** is enabled.
+  - Fixed horizontal flip axis (`0°`) and resolved double inversion for bottom-to-top horizontal stagger.
+  - Fixed duplicate strip IDs when slicing layers before grouping.
+
 ## v0.2.5.3
 
 ### Новое
