@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.2.7.6
+
+### Новое
+- **Оффлайн ИИ-детекция битов и сильных долей (Авто-биты):** добавлен опциональный нейросетевой режим на базе `Beat This! (small0)` (`~10.1 МБ`, модель скачивается по требованию с проверкой SHA-256 и кэшируется локально без увеличения размера APK). В диалоге **Авто-биты** появился компактный переключатель **`AI / DSP`** с окном загрузки и мгновенным пересчётом меток по кэшированным вероятностям при изменении чувствительности или режима (`Beats 1` / `Beats 2`). В режиме `Beats 1` при чувствительности ниже `30%` оставляются только сильные доли такта (`downbeats`), при любой ошибке автоматически используется встроенный DSP-анализатор. Локализация добавлена для RU / EN / AR / ID.
+
+### Исправления
+- **Обрыв аудио при замедлении с изменением тона (например, `0.85×`):** расчёт длительности аудиопотока теперь учитывает реальную скорость слоя (как постоянную, так и кривые ускорения/замедления), поэтому трек больше не обрывается раньше конца слоя.
+- **Синхронизация меток Авто-битов на ускоренных/замедленных слоях:** маппинг найденных ударов на таймлайн теперь учитывает скорость слоя (`TimeMapping`), включая постоянное замедление/ускорение, кривые скорости и циклы — метки больше не «убегают» к концу клипа (работает и для `AI`, и для `DSP`).
+- **Точность старта на HE-AACv2 / обрезанных клипах:** добавлен прогрев аудиодекодера перед началом выделенного фрагмента и привязка таймкодов к реальному времени первого декодированного сэмпла, что устраняет раннее смещение меток (особенно на видео из TikTok).
+
+---
+
+### New
+- **Offline AI beat & downbeat detection (Auto Beats):** added an optional neural beat tracker powered by **Beat This! (small0)** (`~10.1 MB`, downloaded on demand with SHA-256 verification and cached locally — zero APK bloat). The **Auto Beats** dialog now includes a compact **`AI / DSP`** toggle chip with a download prompt and instant marker updates when dragging sensitivity or switching **Beats 1** / **Beats 2**. In **Beats 1**, sensitivity below `30%` isolates bar downbeats only, and any error safely falls back to the built-in DSP backend. Localized for RU / EN / AR / ID.
+
+### Fixes
+- **Early audio cutoff on slowed pitch-linked layers (e.g. `0.85×`):** audio block duration now uses the layer's actual speed factor (both constant speed and speed ramps), preventing audio from cutting off before the end of the layer.
+- **Auto Beats alignment on sped-up/slowed layers:** mapping detected beats onto the timeline now honors `TimeMapping` (constant speed, speed curves, and loops), fixing progressive beat drift across both **AI** and **DSP** modes.
+- **HE-AACv2 / trimmed clip start offset:** added decoder warmup before the clip start and anchored timestamps to the real presentation time of the first decoded sample, eliminating early marker shifts (especially on TikTok videos).
+
 ## v0.2.7.5
 
 ### Исправления
