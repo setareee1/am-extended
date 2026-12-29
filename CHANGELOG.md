@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.7.2
+
+### Исправления
+- **Диалоги во вкладке «Инструменты» (тёмная тема):** все окна и прогресс-диалоги переведены на нейтральную тёмную палитру (`#1E1E1E`) с высокой контрастностью — заголовки `#FFFFFF`, основной текст и вторичные кнопки `#D4D4D8`, подписи `#A1A1A6`, разделители `#303030`, акценты и основные кнопки `#00FFA8`:
+  - **Motion Blur** — заголовок, неактивные чипы (`#272727` / `#3D3D3D` / `#D4D4D8`), активные чипы, ползунок и переключатель (`#00FFA8`), кнопка «Выбрать видео» и диалоги прогресса/результата.
+  - **Информационные окна «В разработке» и «ИИ-удаление фона»** — заголовок `#FFFFFF`, текст `#D4D4D8`, кнопка `OK` `#00FFA8`.
+  - **«Массовый импорт шрифтов» и «Массовый импорт проектов»** — карточка `#1E1E1E`, пункты выбора `#272727` с обводкой `#3D3D3D`, разделитель `#303030`, кнопка «Отмена» `#D4D4D8` и окна прогресса.
+  - **Соседние диалоги инструментов** — «Видео → GIF», «Сжатие видео», подтверждение удаления пользовательских SVG-фигур и диалоги загрузки модели ИИ-удаления фона.
+
+---
+
+### Fixes
+- **Tools tab dialogs (dark theme):** adapted all modals and progress dialogs to the neutral dark palette (`#1E1E1E`) with crisp contrast — `#FFFFFF` titles, `#D4D4D8` body text and secondary buttons, `#A1A1A6` subtitles, `#303030` dividers, `#00FFA8` accents and primary buttons:
+  - **Motion Blur** — title, inactive chips (`#272727` / `#3D3D3D` / `#D4D4D8`), active chips, slider and toggle (`#00FFA8`), **Select video** button, and progress/result dialogs.
+  - **Info dialogs ("Coming soon" and "AI Background Removal")** — `#FFFFFF` title, `#D4D4D8` body text, `#00FFA8` **OK** button.
+  - **Bulk Font Import and Bulk Project Import** — `#1E1E1E` card, `#272727` option cards with `#3D3D3D` borders, `#303030` divider, `#D4D4D8` **Cancel** button, and progress dialogs.
+  - **Neighboring tool dialogs** — **Video → GIF**, **Video Compressor**, custom SVG shape delete confirmation, and AI background removal model download dialogs.
+
 ## v0.2.7.1
 
 ### Исправления
