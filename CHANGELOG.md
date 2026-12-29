@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.7.4
+
+### Исправления
+- **Экран «Экспортировать и поделиться» (тёмная тема):** полностью адаптирован под нейтральную тёмно-серую палитру (`#121212` / `#1E1E1E` / `#272727` / `#303030` / `#3D3D3D`) без изменения светлой темы:
+  - шапка и блок информации о памяти (`Доступное пространство`, `Размер файла (прибл.)`) — фон `#121212`, заголовок, `X` / `←` и значения `#FFFFFF`, подписи `#D4D4D8`;
+  - карточки форматов (`Видео`, `Загрузить в облако`, `Пакет проекта`, `Текущий кадр как PNG`, `Последовательность изображений`) — фон `#1E1E1E` (`#272727` для выбранной) с обводкой `#3D3D3D`, иконки и заголовки `#FFFFFF`, описания, шевроны и иконки `i` `#A1A1A6`, выпадающий список разрешения `#272727` с белым текстом и стрелкой;
+  - вложенные настройки форматов (`Экспортное разрешение`, `Кодек`, `Формат`, `Частота кадров`, `Качество`) — тёмные треки `#1E1E1E`, активные кнопки `#303030` с `#00FFA8`, неактивные `#D4D4D8`, ползунок качества `#00FFA8` на `#303030`;
+  - нижняя панель («Также экспортировать как шаблон») — фон `#1E1E1E` с разделителем `#303030`, кнопка «Экспорт» `#272727` с обводкой `#3D3D3D` и текстом `#00FFA8`.
+
+---
+
+### Fixes
+- **Export and Share screen (dark theme):** fully adapted to the neutral dark-gray palette (`#121212` / `#1E1E1E` / `#272727` / `#303030` / `#3D3D3D`) without touching the light theme:
+  - header and storage summary (**Available space**, **File size (estimate)**) — `#121212` background, `#FFFFFF` title, `X` / `←` and values, `#D4D4D8` labels;
+  - format cards (**Video**, **Upload to Cloud**, **Project Package**, **Current Frame as PNG**, **Image Sequence**) — `#1E1E1E` background (`#272727` when selected) with `#3D3D3D` border, `#FFFFFF` icons and titles, `#A1A1A6` subtitles, chevrons and `i` icons, `#272727` resolution dropdown with `#FFFFFF` text and arrow;
+  - expanded format options (**Export Resolution**, **Codec**, **Format**, **Frame Rate**, **Quality**) — `#1E1E1E` tracks, `#303030` active pills with `#00FFA8`, `#D4D4D8` inactive labels, `#00FFA8` quality slider on `#303030`;
+  - bottom bar (**Also export as a Template**) — `#1E1E1E` background with `#303030` divider, **Export** button in `#272727` with `#3D3D3D` border and `#00FFA8` label.
+
 ## v0.2.7.3
 
 ### Улучшения
