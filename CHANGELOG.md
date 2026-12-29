@@ -1,5 +1,55 @@
 # Changelog
 
+## v0.2.7
+
+### Новое
+- **Переключаемая тёмная тема оформления (Material / YouTube Dark):**
+  - В настройках AM Extended добавлена секция **«Тема оформления»** с тремя режимами: **«Системная»**, **«Дефолтная»** и **«Тёмная»**.
+  - Использована нейтральная тёмно-серая палитра без синего оттенка: фон и шапка `#121212`, карточки и нижняя панель `#1E1E1E`, поля ввода, чипы и выпадающие списки `#272727`, активные элементы и разделители `#303030`, обводки `#3D3D3D`, второстепенный текст `#A1A1A6`, описания `#D4D4D8` — с сохранением белого текста и фирменных акцентов (`#00FFA8` и др.).
+  - Адаптированы все основные экраны и элементы (светлая тема **«Дефолтная»** не затронута):
+    - верхняя шапка, логотип, иконки и нижняя панель навигации;
+    - вкладки **Главная**, **Инструменты**, **Проекты** и **Шаблоны** (включая кнопку **«Загрузить»** и карточки **«Обнаружить шаблоны»**);
+    - боковое меню настроек, экран создания проекта, **Настройки AM Extended** и **Менеджер плагинов**;
+    - диалоги **«Сортировка проектов»**, **«Импорт проекта (AM-HUB)»**, контекстное меню проекта (тёмный фон, белые пункты и иконки) и иконка закрытия в выборе типа проекта.
+  - Добавлен нейтральный тёмный режим для встроенных диалогов без изменения оформления самого редактора.
+
+### Исправления и улучшения интерфейса
+- **Режим множественного выбора проектов:**
+  - Верхняя панель выровнена ровно по вертикальному центру шапки: **`Выбрано: N`** слева, а **`Выделить все`** и **`Отмена`** оформлены справа в виде компактных пилюль `#272727` с аккуратным отступом.
+  - Неактивные чипы **«Проекты» / «Элементы» / «Облако»** в режиме выбора больше не становятся белыми (`#272727` / `#A1A1A6`).
+  - Светлый полупрозрачный оверлей невыбранных карточек заменён на мягкое тёмное затемнение.
+  - Нижняя панель действий (**«Экспорт»**, **«Дублировать»**, **«Удалить»**) переведена на `#1E1E1E` с верхним разделителем `1dp` `#303030` и светлыми подписями `#D4D4D8`.
+- **Вкладка «Проекты»:**
+  - Убран резкий перепад фона между шапкой, строкой поиска, чипами и списком проектов — теперь вся область имеет единый фон `#121212`, а поле поиска встроено с фоном `#1E1E1E` и тонкой обводкой `#303030`.
+  - Исправлена контрастность текста активного чипа **«Проекты»** и неактивных **«Элементы» / «Облако»**.
+- **Боковое меню настроек:**
+  - Улучшена читаемость неактивных кнопок повторного семплирования звука (**«НИЗКО» / «УЛЬТРА»**) и переведена на нейтральный `#303030` подсветка активного варианта (**«ВЫСОКО»**).
+
+---
+
+### What's New
+- **Switchable dark theme (Material / YouTube Dark):**
+  - Added an **Appearance** section in AM Extended settings with three modes: **System**, **Default**, and **Dark**.
+  - Built on a neutral dark-gray palette with no blue tint: backgrounds & headers `#121212`, cards & bottom bar `#1E1E1E`, inputs, chips & dropdowns `#272727`, active controls & dividers `#303030`, strokes `#3D3D3D`, secondary text `#A1A1A6`, body text `#D4D4D8` — keeping crisp white titles and original accents (`#00FFA8`, etc.).
+  - Styled all main screens and controls (the **Default** light theme remains completely untouched):
+    - top bar, logo, icons, and bottom navigation bar;
+    - **Home**, **Tools**, **Projects**, and **Templates** tabs (including the **Upload** button and **Discover templates** cards);
+    - side settings drawer, **Create Project** sheet, **AM Extended Settings**, and **Plugin Manager**;
+    - **Sort projects** and **Import project (AM-HUB)** dialogs, project context menu (dark surface with crisp white labels and icons), and the project-type close icon.
+  - Added a neutral dark variant for built-in dialogs without altering the native dark editor workspace.
+
+### Fixes & UI Polish
+- **Project multi-select mode:**
+  - Vertically centered the selection header row: **`Selected: N`** on the left, with compact `#272727` pill buttons for **`Select all`** and **`Cancel`** neatly spaced on the right.
+  - Disabled **Projects / Elements / Cloud** chips no longer flash white during selection (`#272727` / `#A1A1A6`).
+  - Replaced the bright translucent overlay on unselected project cards with a soft dark dim.
+  - Styled the bottom action bar (**Export**, **Duplicate**, **Delete**) with `#1E1E1E`, a `1dp` `#303030` top divider, and readable `#D4D4D8` labels.
+- **Projects tab:**
+  - Unified the header, search area, chips row, and list onto a single `#121212` surface with the search field embedded at `#1E1E1E` (`#303030` border).
+  - Fixed label contrast on the active **Projects** chip and inactive **Elements / Cloud** chips.
+- **Side settings drawer:**
+  - Improved legibility of inactive audio resampling buttons (**LOW / ULTRA**) and switched the active pill (**HIGH**) to neutral `#303030`.
+
 ## v0.2.6
 
 ### Новое
