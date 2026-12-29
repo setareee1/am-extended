@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.7.1
+
+### Исправления
+- **Настройки проекта в редакторе (тёмная тема):** исправлена контрастность — значения в выпадающих списках («Разрешение», «Частота кадров», «Фон», «Прекомпозиция», «Ретайминг»), стрелки, поля ввода и кнопки **`+`** теперь белые (`#FFFFFF`) и чётко читаются на `#272727`.
+- **Диалог обновления (тёмная тема):** окно «Доступно обновление AM Extended» (а также диалог загрузки и окно ошибки) переведено на нейтральную тёмную палитру (`#1E1E1E`) — заголовок `#FFFFFF`, текст ченджлога и кнопки «Пропустить» / «Позже» `#D4D4D8`, маркеры и кнопка «Обновить» `#00FFA8`.
+
+---
+
+### Fixes
+- **Project Settings in the editor (dark theme):** fixed contrast — dropdown values (**Resolution**, **Frame Rate**, **Background**, **Precompose**, **Retiming**), chevron arrows, text fields, and **`+`** buttons are now crisp white (`#FFFFFF`) on `#272727`.
+- **Update dialog (dark theme):** styled the update prompt (as well as download progress and error dialogs) with the neutral dark palette (`#1E1E1E`) — `#FFFFFF` title, `#D4D4D8` changelog body and **Skip** / **Later** buttons, `#00FFA8` bullets and **Update** button.
+
 ## v0.2.7
 
 ### Новое
