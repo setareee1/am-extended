@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.7.5
+
+### Исправления
+- **Точное разрешение при экспорте (`1080×1350` без округления до `1088×1344`):** жёсткое округление размеров видео до кратности `16` заменено на умное выравнивание под реальные требования выбранного аппаратного/программного кодека (базово — кратность `2`), с автоматическим безопасным откатом на `16 px`, если старый или строгий кодек отклонит настройку.
+- **Плавность и чёткость превью-плеера:**
+  - отключены по умолчанию агрессивный авто-масштаб превью (возвращены стоковые пороги `45 мс` / до `1/3`), `Low Latency`-декодирование видеослоёв (могло вызывать повторы и скачки кадров на клипах с B-frames) и `Fast Scrubbing` (при ручном включении лимит поднят с `1/4` до `1/2`) — все переключатели по-прежнему доступны в настройках AM Extended;
+  - отключено по умолчанию кэширование превью (убирает синхронные остановки рендера на стыках клипов), а при его включении учитывается время изменения сцены, чтобы кэш не отдавал устаревшие кадры.
+
+---
+
+### Fixes
+- **Exact export resolution (`1080×1350` instead of `1088×1344`):** replaced hardcoded `16 px` export rounding with smart alignment based on the selected encoder's actual requirements (defaulting to even dimensions), with an automatic safe fallback to `16 px` if a strict codec rejects configuration.
+- **Preview player stability and sharpness:**
+  - disabled aggressive auto preview scale (restoring stock `45 ms` / up to `1/3`), low-latency video layer decoding (which could cause repeated or out-of-order frames on B-frame clips), and fast scrubbing by default (when enabled manually, the scale floor is raised from `1/4` to `1/2`) — all toggles remain available in AM Extended settings;
+  - disabled AE-style preview caching by default (removing synchronous frame readbacks on clip transitions), and included scene modification time in the cache signature when enabled so stale frames are never served.
+
 ## v0.2.7.4
 
 ### Исправления
