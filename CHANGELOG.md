@@ -1,5 +1,45 @@
 # Changelog
 
+## v0.2.7.8
+
+### Исправления
+- **Чёрный экран и ошибки `NO_MEMORY` на тяжёлых проектах:** проведён масштабный аудит стабильности — добавлен контроль пула аппаратных видеодекодеров (`VideoDecoderGuard`, лимит одновременных HW-сессий и вытеснение неиспользуемых `low_latency`-вариантов) с автоматическим откатом на программный декодер (`c2.android.*`) при исчерпании ресурсов, а также безопасная обработка `flush()` и ошибок инициализации в стоковых и ExoPlayer-декодерах (`MediaCodecRenderer`, `RC3/t6Q`, `iI/i7A`, `eL/P`, `W1s/VJ`).
+- **Утечки `SurfaceTexture`, `Surface` и фоновых потоков:** добавлено гарантированное освобождение поверхностей, завершение рабочих потоков провайдера ресурсов при закрытии плеера и защита синхронных ожиданий (`CountDownLatch`) от зависания при исключениях и отменах задач.
+- **Стабильность GL-рендера, FBO и превью:**
+  - `ParticleEngine` и `AmFxEngine` — изоляция GL-ресурсов по контексту/потоку, полная очистка при закрытии редактора, безопасное восстановление GL-состояния только после успешного захвата, синхронизация ленивой рефлексии и защита шейдеров (`pow`).
+  - `PreviewCacheManager` и `TurboPreview` — убран синхронный дисковый ввод-вывод из горячего GL-потока, добавлено полное сохранение/восстановление GL-состояния, сброс хендлов при смене контекста и проверка ошибок `texImage2D`.
+  - `GroupQualityHelper`, `FrameHistoryBuffer`, `MotionBlurRenderer` и `WipeFxCommon` — защита стека mipmap при исключениях, бюджет VRAM (`160 МБ`) и ограничение циклов `glGetError()`, корректная очистка шейдеров/FBO при ошибках, проверка атрибутов и безопасное кэширование uniform-локаций с очисткой при смене контекста.
+  - `MediaOrientationFixer` — перенос `MediaMetadataRetriever` из GL-потока в фоновый исполнитель с кэшированием и паузой повтора для повреждённых файлов.
+- **Надёжность экспорта, сжатия видео и ИИ-инструментов:**
+  - `VideoCompressorTool` и `VideoMotionBlurTool` — удержание невыгруженного PCM-буфера, корректный маппинг флагов и EOS, монотонный кламп PTS, таймауты ожидания энкодера, программный fallback для декодера и полная очистка EGL/GL-ресурсов (`OutputSurface`, `InputSurface`).
+  - `ExportQualityHelper`, `ExportGuard` и `ExportHud` — сохранение точных размеров без скрытого округления, сброс энкодера перед повторной настройкой, подбор безопасного `KEY_LEVEL` и зажатие битрейта к лимиту кодека, потокобезопасные счётчики (`AtomicInteger`) и привязка автоскрытия HUD к поколению экспорта.
+  - `BgRemover`, `OnnxBeatBackend` и `BeatDetector` — защита кэшированных битмапов AM от случайного освобождения в `finally`, потокобезопасная работа с ONNX-сессиями (`SESSION_LOCK`) с автопересозданием после обновления модели, корректная проверка размера/перенаправлений при загрузке и защита от `null`-буферов.
+- **Защита импортёров, фоновых загрузок и UI:**
+  - `FontImporter`, `ProjectImporter`, `AmHubImporter` и `PluginStorage` — добавлены суммарные лимиты числа записей и объёма распаковки ZIP (защита от zip-bomb и OOM), а также гарантированное закрытие сетевых соединений в `try/finally`.
+  - `AutoBeatTool`, `PluginManagerActivity`, `UpdateChecker`, `FontImporter`, `ProjectImporter` и `AmHubImporter` — переведены на `WeakReference` для `Activity`/`Dialog`/`View` без удержания ссылок в фоновых потоках и с проверками `isFinishing()/isDestroyed()`.
+  - `PluginBridge`, `Transform3DHelper` и `ProjectToolsHelper` — изоляция ошибок в диспетчере `handleActivityResult`, корректная обработка длительности и гармоническое среднее в fallback-расчёте скорости аудио, потокобезопасные `WeakHashMap` и защита `getTag(markerKey)`.
+  - Корректное округление FPS при чтении из сцены и безопасная обработка нулевой длительности при расчёте скорости аудио.
+
+---
+
+### Fixes
+- **Black screen and `NO_MEMORY` errors on heavy projects:** completed a comprehensive stability audit — added hardware decoder pool management (`VideoDecoderGuard`, capping concurrent HW instances and pruning redundant `low_latency` variants) with automatic software decoder fallback (`c2.android.*`) on resource exhaustion, plus guarded `flush()` and init error handling across stock and ExoPlayer decoders (`MediaCodecRenderer`, `RC3/t6Q`, `iI/i7A`, `eL/P`, `W1s/VJ`).
+- **`SurfaceTexture`, `Surface`, and worker thread leaks:** ensured reliable surface release, shutdown of resource-provider worker threads when closing the player, and exception-safe `CountDownLatch` completion on cancelled/failed tasks.
+- **GL rendering, FBO, and preview stability:**
+  - `ParticleEngine` and `AmFxEngine` — per-context/thread GL resource isolation, full teardown on editor destroy, safe GL state restoration guarded by capture state, synchronized lazy reflection, and safe `pow()` math.
+  - `PreviewCacheManager` and `TurboPreview` — removed synchronous disk I/O from the GL hot loop, preserved/restored GL state, reset handles across context switches, and checked `texImage2D` errors.
+  - `GroupQualityHelper`, `FrameHistoryBuffer`, `MotionBlurRenderer`, and `WipeFxCommon` — exception-safe mipmap stack cleanup, a `160 MB` VRAM budget and bounded `glGetError()` drain loops, proper shader/FBO cleanup on failure, guarded vertex attributes, and context-aware uniform location caching.
+  - `MediaOrientationFixer` — moved `MediaMetadataRetriever` probing off the GL thread onto a background daemon executor with retry backoff for unreadable files.
+- **Export, video processing, and AI tool reliability:**
+  - `VideoCompressorTool` and `VideoMotionBlurTool` — retained pending PCM buffers across iterations, proper buffer flag and EOS mapping, monotonic PTS clamping, encoder drain timeouts, software decoder fallback, and full EGL/GL cleanup (`OutputSurface`, `InputSurface`).
+  - `ExportQualityHelper`, `ExportGuard`, and `ExportHud` — removed silent dimension rounding, added encoder reset before retry, minimum suitable `KEY_LEVEL` selection and max bitrate clamping, thread-safe `AtomicInteger` counters, and generation-guarded HUD auto-hide.
+  - `BgRemover`, `OnnxBeatBackend`, and `BeatDetector` — protected AM's live cached bitmaps from accidental recycling in `finally`, synchronized ONNX session access (`SESSION_LOCK`) with safe reload after model updates, proper redirect/size handling, and null input buffer guards.
+- **Importers, background downloads, and UI hardening:**
+  - `FontImporter`, `ProjectImporter`, `AmHubImporter`, and `PluginStorage` — added entry-count and cumulative extracted-byte ZIP limits against zip-bombs/OOM, plus `try/finally` connection cleanup on redirects.
+  - `AutoBeatTool`, `PluginManagerActivity`, `UpdateChecker`, `FontImporter`, `ProjectImporter`, and `AmHubImporter` — switched background callbacks to `WeakReference` for `Activity`/`Dialog`/`View` with `isFinishing()/isDestroyed()` lifecycle guards.
+  - `PluginBridge`, `Transform3DHelper`, and `ProjectToolsHelper` — isolated errors per `handleActivityResult` dispatcher, fixed negative/invalid duration handling and harmonic mean fallback for audio speed ramps, synchronized `WeakHashMap`s, and guarded `getTag(markerKey)`.
+  - Fixed FPS rounding when reading project metadata and guarded zero-duration audio speed calculations.
+
 ## v0.2.7.7
 
 ### Новое
