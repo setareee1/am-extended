@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.2.7.9
+
+### Новое
+- **Эффект «Отразить слой 3D» (`Flip Layer 3D`, категория `3D`):** однопроходный GLSL-эффект с честной обратной 3D-проекцией, настраиваемой перспективой камеры в стиле `Card Wipe` (`0.0–5.0`), неограниченным углом поворота, выбором оси (`X` / `Y` / произвольный угол), смещением точки вращения (`Pivot X / Y` до краёв и дальше), управлением обратной стороной (зеркало / скрыть) и аналитическим сглаживанием краёв. Сохраняет точные пропорции слоя (`16:9`, `9:16`, кастомные) и корректно работает с `overdraw`. Локализация добавлена для RU / EN.
+- **Эффект «Двойной поворот 3D» (`Split Flip 3D`, категория `3D`):** новый встроенный эффект на базе `AmFxEngine`, который за один GLSL-проход делит слой на две половинки в локальных координатах (по произвольному положению и углу разреза, включая диагонали) и крутит их независимо в 3D с перспективой камеры, поворотом в противофазе (`Mirror B from A`), режимами опорной точки (**Центр половинки** с раздельной камерой, **Центр слоя**, **Линия разреза**), расхождением (`Spread`), сдвигом по глубине (`Depth Offset`), управлением обратной стороной, корректной Z-сортировкой перекрытий и аналитическим сглаживанием внешних краёв и шва. Сохраняет точные пропорции слоя. Локализация добавлена для RU / EN.
+
+### Исправления
+- **Экспорт текущего кадра в PNG сбрасывал кастомные пропорции в `16:9`:** исправлены расчёт размеров при экспорте PNG (теперь используются реальные размеры сцены `width`/`height` вместо устаревших `exportWidth`/`exportHeight`) и синхронизация `exportWidth`/`exportHeight` во всех ветках изменения размеров проекта в настройках — теперь PNG экспортируется в точном соотношении сторон и разрешении проекта.
+- **Внутренние проходы кастомных GL-эффектов (`AmFxEngine` / `ParticleEngine`):** исправлена проверка финального прохода (`totalEffects > 0 && effectIndex == totalEffects - 1`), чтобы внутренние проходы не перезаписывали напрямую экранный буфер без учёта трансформации слоя.
+- **Локализация `Tools → Motion Blur`:** все захардкоженные русские и смешанные `RU (EN)` подписи, кнопки, тосты и статусы прогресса переведены через `ModLocale` для RU / EN / AR / ID без смешивания языков.
+
+---
+
+### New
+- **Flip Layer 3D effect (`3D` category):** single-pass GLSL effect with true inverse 3D perspective projection, adjustable **Card Wipe**-style camera perspective (`0.0–5.0`), unrestricted flip angle, axis selector (**X** / **Y** / custom angle), **Pivot X / Y** offset, backface control (mirror / hide), and analytic edge anti-aliasing. Preserves exact layer aspect ratio (`16:9`, `9:16`, custom) and works cleanly with overdraw. Localized for RU / EN.
+- **Split Flip 3D effect (`3D` category):** new built-in `AmFxEngine` effect that splits a single layer into two halves in local coordinates (at any position and diagonal angle) and renders both with independent 3D camera perspective, counter-phase mirroring (**Mirror B from A**), pivot modes (**Half Center** with per-half camera, **Layer Center**, **Split Line**), **Spread**, **Depth Offset**, backface control, perpendicular depth-sorted Z-compositing, and analytic anti-aliasing on both outer edges and the split seam. Preserves exact layer aspect ratio. Localized for RU / EN.
+
+### Fixes
+- **Export current frame as PNG resetting custom aspect ratio to `16:9`:** switched PNG export params to read actual scene `width`/`height` instead of stale `exportWidth`/`exportHeight`, and synced `exportWidth`/`exportHeight` across all project resize paths in Project Settings so PNG frames export at the exact project resolution and aspect ratio.
+- **Custom GL effect inner passes (`AmFxEngine` / `ParticleEngine`):** tightened the final-pass check (`totalEffects > 0 && effectIndex == totalEffects - 1`) so inner passes never mistakenly blit fullscreen directly onto the scene framebuffer.
+- **`Tools → Motion Blur` localization:** replaced all hardcoded Russian and mixed `RU (EN)` labels, buttons, toasts, and progress statuses with clean `ModLocale` entries for RU / EN / AR / ID.
+
 ## v0.2.7.8
 
 ### Исправления
